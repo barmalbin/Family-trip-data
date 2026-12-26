@@ -763,10 +763,14 @@
       "airline": "אל על",
       "flightNumber": "LY5420",
       "from": "קרקוב",
-      "to": "תל אביב (נחיתה 15:00)",
+      "to": "תל  אביב",
       "date": "2027-08-23",
+      "terminal": "",
       "time": "10:35",
-      "pnr": "PNR: 9EG5BY, ZDBB7P • מושבים: 29A 29B 29C 28B 28C • המראה 10:35 שעון קרקוב"
+      "landTime": "15:30",
+      "pnr": "9EG5BY,  ZDBB7P",
+      "seats": "29A  29B  29C  28B  28C",
+      "baggage": ""
     }
   ],
   "hotels": [
