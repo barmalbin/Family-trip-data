@@ -391,7 +391,7 @@
                             <button type="button" id="add-family-member-btn" class="px-2.5 py-2 rounded-xl bg-turquoise-light text-turquoise-darker text-xs font-bold shrink-0 min-h-[40px]">+ אדם</button>
                         </div>
                         <div class="flex gap-2">
-                            <input type="text" id="packing-item-input" placeholder="הוסף פריט ציוד..." class="flex-1 bg-darkcard-elevated border border-slate-200 text-xs rounded-xl px-3 py-2">
+                            <input type="text" id="packing-item-input" placeholder="הוסף פריט ציוד..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="flex-1 bg-darkcard-elevated border border-slate-200 text-xs rounded-xl px-3 py-2">
                             <input type="number" id="packing-qty-input" min="1" placeholder="כמות" class="w-16 bg-darkcard-elevated border border-slate-200 text-xs rounded-xl px-2 py-2">
                             <button type="submit" class="px-3.5 py-2 rounded-xl bg-turquoise-deep text-white text-xs font-bold shrink-0 min-h-[44px]">הוסף</button>
                         </div>
@@ -414,7 +414,7 @@
                 </button>
                 <div id="shopping-card-body" class="px-4 pb-4 pt-2 border-t border-slate-200 space-y-3">
                     <form id="shopping-add-form" class="edit-only flex gap-2">
-                        <input type="text" id="shopping-item-input" placeholder="הוסף פריט לקנייה..." class="flex-1 bg-darkcard-elevated border border-slate-200 text-xs rounded-xl px-3 py-2">
+                        <input type="text" id="shopping-item-input" placeholder="הוסף פריט לקנייה..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="flex-1 bg-darkcard-elevated border border-slate-200 text-xs rounded-xl px-3 py-2">
                         <input type="number" id="shopping-qty-input" min="1" placeholder="כמות" class="w-16 bg-darkcard-elevated border border-slate-200 text-xs rounded-xl px-2 py-2">
                         <button type="submit" class="px-3.5 py-2 rounded-xl bg-turquoise-deep text-white text-xs font-bold shrink-0 min-h-[44px]">הוסף</button>
                     </form>
@@ -774,7 +774,7 @@
         }
     };
 
-    const normalizeItemName = (s) => String(s || '').trim().replace(/\s+/g, ' ');
+    const normalizeItemName = (s) => String(s || '').trim().replace(/ {2,}/g, ' ');
     const hasLocalData = () => (state.activities.length || state.attractions.length || state.flights.length || state.hotels.length || state.expenses.length || state.lists.packing.length || state.lists.shopping.length) > 0;
     const formatMoneyILS = (v) => '₪' + Math.round(v || 0).toLocaleString('he-IL');
     const toILS = (amount, currency) => {
