@@ -842,8 +842,17 @@
       "id": "ht_1798289523531",
       "name": "Hampton by Hilton Krakow Airport",
       "address": "קרקוב • טלפון: +48 539 605 073 • אישור: 87838394 • סך 912.38 PLN • ביטול חינם עד 17.8.2027 ב־23:59",
+      "phone": "+48  539  605  073",
+      "confirm": "87838394",
       "checkIn": "2027-08-22",
-      "checkOut": "2027-08-23"
+      "checkOut": "2027-08-23",
+      "checkInTime": "15:00",
+      "checkOutTime": "10:00",
+      "total": 912.38,
+      "deposit": 0,
+      "currency": "PLN",
+      "freeCancel": "2027-08-17",
+      "notes": ""
     }
   ],
   "expenses": [
