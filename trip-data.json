@@ -11,7 +11,7 @@
       "USD": 3.3,
       "PLN": 0.8
     },
-    "selectedDay": 2,
+    "selectedDay": 9,
     "selectedExpenseCategory": "הכל",
     "attractions": [
       {
@@ -563,34 +563,6 @@
         "notes": "תשלום אגרה על נסיעה בין מדינות"
       },
       {
-        "id": "act_h_out_1798297551257",
-        "linkedHotelId": "ht_1798289505692",
-        "day": 9,
-        "order": 0,
-        "startTime": "10:00",
-        "title": "צ׳ק־אאוט — Beňovský Apartments",
-        "duration": "30 דק׳",
-        "address": "פופרד • אישור: 2000887 • סך 957 EUR • שתי דירות בלי אוכל • צ'ק־אין אונליין חובה, אין קבלה במקום • ביטול חינם עד 9.8.2027",
-        "coords": "",
-        "cost": 0,
-        "currency": "ILS",
-        "notes": "צ׳ק־אאוט מהמלון Beňovský Apartments"
-      },
-      {
-        "id": "act_h_in_1798297552550",
-        "linkedHotelId": "ht_1798289513001",
-        "day": 9,
-        "order": 1,
-        "startTime": "15:00",
-        "title": "צ׳ק־אין — Demänová Rezort",
-        "duration": "30 דק׳",
-        "address": "דמנובה • הזמנה: 85404 • סך 2,853.20 EUR • מקדמה 1,406 EUR שולמה • שתי דירות עם ארוחת בוקר",
-        "coords": "",
-        "cost": 0,
-        "currency": "ILS",
-        "notes": ""
-      },
-      {
         "id": "act_h_out_1798297552551",
         "linkedHotelId": "ht_1798289513001",
         "day": 13,
@@ -631,18 +603,6 @@
         "cost": 0,
         "currency": "ILS",
         "notes": "צ׳ק־אאוט מהמלון Hampton by Hilton Krakow Airport"
-      },
-      {
-        "id": "a_co_1798306854526",
-        "hotelId": "ht_1798289505692",
-        "day": 9,
-        "startTime": "10:00",
-        "title": "צ׳ק־אאוט — Beňovský Apartments",
-        "duration": "30 דקות",
-        "location": "פופרד • אישור: 2000887 • סך 957 EUR • שתי דירות בלי אוכל • צ'ק־אין אונליין חובה, אין קבלה במקום • ביטול חינם עד 9.8.2027",
-        "notes": "אישור: 2000887",
-        "cost": 0,
-        "currency": "ILS"
       },
       {
         "id": "a_ci_1798306855707",
