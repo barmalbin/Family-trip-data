@@ -11,7 +11,7 @@
       "USD": 3.3,
       "PLN": 0.8
     },
-    "selectedDay": 9,
+    "selectedDay": 10,
     "selectedExpenseCategory": "הכל",
     "attractions": [
       {
@@ -603,18 +603,6 @@
         "cost": 0,
         "currency": "ILS",
         "notes": "צ׳ק־אאוט מהמלון Hampton by Hilton Krakow Airport"
-      },
-      {
-        "id": "a_ci_1798306855707",
-        "hotelId": "ht_1798289513001",
-        "day": 9,
-        "startTime": "15:00",
-        "title": "צ׳ק־אין — Demänová Rezort",
-        "duration": "30 דקות",
-        "location": "דמנובה • הזמנה: 85404 • סך 2,853.20 EUR • מקדמה 1,406 EUR שולמה • שתי דירות עם ארוחת בוקר",
-        "notes": "אישור: 85404",
-        "cost": 0,
-        "currency": "ILS"
       },
       {
         "id": "a_co_1798306855708",
