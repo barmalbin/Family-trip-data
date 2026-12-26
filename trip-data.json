@@ -10,7 +10,7 @@
     "USD": 3.3,
     "PLN": 0.8
   },
-  "selectedDay": 2,
+  "selectedDay": 1,
   "selectedExpenseCategory": "הכל",
   "activities": [
     {
@@ -969,7 +969,7 @@
       {
         "id": 1798290194059.999,
         "text": "שמןזית",
-        "checked": true
+        "checked": false
       },
       {
         "id": 1798290195413.141,
