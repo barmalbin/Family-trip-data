@@ -10,7 +10,7 @@
     "USD": 3.3,
     "PLN": 0.8
   },
-  "selectedDay": 1,
+  "selectedDay": 6,
   "selectedExpenseCategory": "הכל",
   "activities": [
     {
@@ -96,6 +96,62 @@
       "cost": 0,
       "currency": "ILS",
       "notes": "תשלום אגרה על נסיעה בין מדינות"
+    },
+    {
+      "id": "act_h_in_1798297549293",
+      "linkedHotelId": "ht_1798289491529",
+      "day": 1,
+      "order": 3,
+      "startTime": "15:00",
+      "title": "צ׳ק־אין — Hampton by Hilton Krakow Airport",
+      "duration": "30 דק׳",
+      "address": "קרקוב • טלפון: +48 539 605 073 • אישור: 86000986 • סך 996.17 PLN • ביטול חינם עד 5.8.2027 ב־23:59",
+      "coords": "",
+      "cost": 0,
+      "currency": "ILS",
+      "notes": ""
+    },
+    {
+      "id": "act_h_out_1798297549294",
+      "linkedHotelId": "ht_1798289491529",
+      "day": 2,
+      "order": 2,
+      "startTime": "10:00",
+      "title": "צ׳ק־אאוט — Hampton by Hilton Krakow Airport",
+      "duration": "30 דק׳",
+      "address": "קרקוב • טלפון: +48 539 605 073 • אישור: 86000986 • סך 996.17 PLN • ביטול חינם עד 5.8.2027 ב־23:59",
+      "coords": "",
+      "cost": 0,
+      "currency": "ILS",
+      "notes": "צ׳ק־אאוט מהמלון Hampton by Hilton Krakow Airport"
+    },
+    {
+      "id": "act_h_in_1798297550723",
+      "linkedHotelId": "ht_1798289501244",
+      "day": 2,
+      "order": 3,
+      "startTime": "15:00",
+      "title": "צ׳ק־אין — APARTHOTEL ROYAL RESORT SPA ZAKOPANE",
+      "duration": "30 דק׳",
+      "address": "זקופנה • Grzechowiak Górskie Apartamenty • הזמנה: 40657 • טלפון: +48 500 507 492 • סך 4,846 PLN • מקדמה 1,456 PLN שולמה, יתרה 3,390 PLN עד 28.7.2027, פיקדון נזק מוחזר 500 PLN בהגעה • ביטול עם החזר עד 28.7.2027",
+      "coords": "",
+      "cost": 0,
+      "currency": "ILS",
+      "notes": ""
+    },
+    {
+      "id": "act_h_out_1798297550724",
+      "linkedHotelId": "ht_1798289501244",
+      "day": 6,
+      "order": 1,
+      "startTime": "10:00",
+      "title": "צ׳ק־אאוט — APARTHOTEL ROYAL RESORT SPA ZAKOPANE",
+      "duration": "30 דק׳",
+      "address": "זקופנה • Grzechowiak Górskie Apartamenty • הזמנה: 40657 • טלפון: +48 500 507 492 • סך 4,846 PLN • מקדמה 1,456 PLN שולמה, יתרה 3,390 PLN עד 28.7.2027, פיקדון נזק מוחזר 500 PLN בהגעה • ביטול עם החזר עד 28.7.2027",
+      "coords": "",
+      "cost": 0,
+      "currency": "ILS",
+      "notes": "צ׳ק־אאוט מהמלון APARTHOTEL ROYAL RESORT SPA ZAKOPANE"
     }
   ],
   "attractions": [
