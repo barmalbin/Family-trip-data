@@ -11,7 +11,7 @@
       "USD": 3.3,
       "PLN": 0.8
     },
-    "selectedDay": 6,
+    "selectedDay": 2,
     "selectedExpenseCategory": "הכל",
     "attractions": [
       {
@@ -700,18 +700,6 @@
         "cost": 0,
         "currency": "ILS",
         "notes": "צ׳ק־אאוט מהמלון Hampton by Hilton Krakow Airport"
-      },
-      {
-        "id": "a_co_1798306851084",
-        "hotelId": "ht_1798289491529",
-        "day": 2,
-        "startTime": "10:00",
-        "title": "צ׳ק־אאוט — Hampton by Hilton Krakow Airport",
-        "duration": "30 דקות",
-        "location": "קרקוב • טלפון: +48 539 605 073 • אישור: 86000986 • סך 996.17 PLN • ביטול חינם עד 5.8.2027 ב־23:59",
-        "notes": "אישור: 86000986",
-        "cost": 0,
-        "currency": "ILS"
       },
       {
         "id": "a_ci_1798306853411",
