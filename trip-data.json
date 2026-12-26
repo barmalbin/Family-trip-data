@@ -208,6 +208,34 @@
       "cost": 0,
       "currency": "ILS",
       "notes": "צ׳ק־אאוט מהמלון Demänová Rezort"
+    },
+    {
+      "id": "act_h_in_1798297553756",
+      "linkedHotelId": "ht_1798289523531",
+      "day": 13,
+      "order": 1,
+      "startTime": "15:00",
+      "title": "צ׳ק־אין — Hampton by Hilton Krakow Airport",
+      "duration": "30 דק׳",
+      "address": "קרקוב • טלפון: +48 539 605 073 • אישור: 87838394 • סך 912.38 PLN • ביטול חינם עד 17.8.2027 ב־23:59",
+      "coords": "",
+      "cost": 0,
+      "currency": "ILS",
+      "notes": ""
+    },
+    {
+      "id": "act_h_out_1798297553757",
+      "linkedHotelId": "ht_1798289523531",
+      "day": 14,
+      "order": 0,
+      "startTime": "10:00",
+      "title": "צ׳ק־אאוט — Hampton by Hilton Krakow Airport",
+      "duration": "30 דק׳",
+      "address": "קרקוב • טלפון: +48 539 605 073 • אישור: 87838394 • סך 912.38 PLN • ביטול חינם עד 17.8.2027 ב־23:59",
+      "coords": "",
+      "cost": 0,
+      "currency": "ILS",
+      "notes": "צ׳ק־אאוט מהמלון Hampton by Hilton Krakow Airport"
     }
   ],
   "attractions": [
