@@ -109,16 +109,17 @@
             overflow: hidden;
         }
         input[type="checkbox"] { width: auto; }
+        form { overflow-x: hidden; max-width: 100%; }
         body.read-only-mode .edit-only { display: none !important; }
         body.read-only-mode #github-settings-form input,
         body.read-only-mode #github-settings-form button,
         body.read-only-mode #gh-pull-btn,
         body.read-only-mode #gh-push-btn,
+        body.read-only-mode #gh-disconnect-btn,
         body.read-only-mode #import-json-btn {
             pointer-events: none;
             opacity: 0.5;
         }
-        body.read-only-mode .edit-only { display: none !important; }
         @media (min-width: 768px) {
             .app-shell {
                 max-width: 1120px;
@@ -621,9 +622,9 @@
                 <div><label class="text-xs font-bold text-slate-700">שעת התחלה</label><input id="act-start" type="time" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
             </div>
             <div><label class="text-xs font-bold text-slate-700">שם הפעילות</label><input id="act-title" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">משך פעילות</label><input id="act-duration" placeholder="למשל: 90 דקות" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-                <div><label class="text-xs font-bold text-slate-700">זמן נסיעה (אופציונלי)</label><input id="act-travel-time" placeholder="למשל: 35 דק'" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div><label class="text-xs font-bold text-slate-700">משך פעילות (בדקות)</label><input id="act-duration" type="number" min="0" step="5" placeholder="למשל: 90" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
+                <div><label class="text-xs font-bold text-slate-700">זמן נסיעה (בדקות)</label><input id="act-travel-time" type="number" min="0" step="5" placeholder="למשל: 35" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
             </div>
             <div><label class="text-xs font-bold text-slate-700">מיקום / נ.צ (lat, lng)</label><input id="act-location" placeholder="50.0647, 19.9450" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
             <div class="grid grid-cols-2 gap-2.5">
@@ -661,11 +662,11 @@
                 <div><label class="text-xs font-bold text-slate-700">תאריך</label><input id="fl-date" type="date" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
                 <div><label class="text-xs font-bold text-slate-700">שעת המראה</label><input id="fl-time" type="time" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
             </div>
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div><label class="text-xs font-bold text-slate-700">שעת נחיתה</label><input id="fl-landing" type="time" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
                 <div><label class="text-xs font-bold text-slate-700">טרמינל</label><input id="fl-terminal" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
             </div>
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div><label class="text-xs font-bold text-slate-700">מושבים</label><input id="fl-seats" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
                 <div><label class="text-xs font-bold text-slate-700">קוד הזמנה (PNR)</label><input id="fl-pnr" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
             </div>
@@ -678,10 +679,10 @@
 <div id="hotel-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
     <div class="w-full max-w-[400px] max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-5 shadow-2xl space-y-4">
         <div class="flex items-center justify-between">
-            <h3 id="hotel-modal-title" class="text-base font-extrabold text-slate-900">הוספת מלון</h3>
-            <button type="button" data-close-modal="hotel-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <h3 id="attraction-modal-title" class="text-base font-extrabold text-slate-900">אטרקציה חדשה</h3>
+            <button type="button" data-close-modal="attraction-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
-        <form id="hotel-form" class="space-y-3">
+        <form id="attraction-form" class="space-y-3">
             <input type="hidden" id="ht-id">
             <div><label class="text-xs font-bold text-slate-700">שם המלון</label><input id="ht-name" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
             <div><label class="text-xs font-bold text-slate-700">כתובת</label><input id="ht-address" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
@@ -703,34 +704,16 @@
 <div id="expense-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
     <div class="w-full max-w-[400px] max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-5 shadow-2xl space-y-4">
         <div class="flex items-center justify-between">
-            <h3 id="expense-modal-title" class="text-base font-extrabold text-slate-900">הוצאה חדשה</h3>
-            <button type="button" data-close-modal="expense-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+            <h3 class="text-base font-extrabold text-slate-900">עריכת פרטי טיול</h3>
+            <button type="button" data-close-modal="edit-trip-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
         </div>
-        <form id="expense-form" class="space-y-3">
-            <input type="hidden" id="exp-id">
-            <div><label class="text-xs font-bold text-slate-700">תיאור</label><input id="exp-title" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">סכום</label><input id="exp-amount" type="number" step="0.01" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-                <div><label class="text-xs font-bold text-slate-700">מטבע</label>
-                    <select id="exp-currency" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                        <option value="ILS">₪ ILS</option><option value="EUR">€ EUR</option><option value="USD">$ USD</option><option value="PLN">zł PLN</option>
-                    </select>
-                </div>
+        <form id="edit-trip-form" class="space-y-3">
+            <div><label class="text-xs font-bold text-slate-700">שם הטיול</label><input id="trip-title-input" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div><label class="text-xs font-bold text-slate-700">תאריך יציאה</label><input id="trip-start-input" type="date" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
+                <div><label class="text-xs font-bold text-slate-700">מספר ימים</label><input id="trip-days-input" type="number" min="1" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
             </div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">קטגוריה</label>
-                    <select id="exp-category" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                        <option value="טיסות">טיסות</option><option value="לינה">לינה</option><option value="אוכל">אוכל</option><option value="אטרקציות">אטרקציות</option><option value="תחבורה">תחבורה</option><option value="קניות">קניות</option><option value="אחר">אחר</option>
-                    </select>
-                </div>
-                <div><label class="text-xs font-bold text-slate-700">סטטוס תשלום</label>
-                    <select id="exp-status" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                        <option value="שולם">שולם</option><option value="ממתין">ממתין</option><option value="עתידי">עתידי</option>
-                    </select>
-                </div>
-            </div>
-            <div><label class="text-xs font-bold text-slate-700">תאריך</label><input id="exp-date" type="date" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור הוצאה</button>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור שינויים</button>
         </form>
     </div>
 </div>
@@ -839,12 +822,12 @@
         const d = new Date(state.trip.startDate + 'T00:00:00');
         d.setDate(d.getDate() + (day - 1));
         return d;
-    };
-    const formatDateUniform = (d) => d.toLocaleDateString('he-IL', { day: '2-digit', month: '2-digit', year: 'numeric' });
-    const formatIsoDateUniform = (iso) => {
-        if (!iso || typeof iso !== 'string') return '';
-        const p = iso.split('-');
-        return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : iso;
+    const normalizeItemName = (str) => String(str ?? '').trim().replace(/\s{2,}/g, ' ');
+    const hasLocalData = () => (state.attractions?.length || state.flights?.length || state.hotels?.length || state.activities?.length || state.expenses?.length || state.lists?.packing?.length || state.lists?.shopping?.length) > 0;
+    const parseCoords = (str) => {
+        if (!str) return null;
+        const m = String(str).match(/(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
+        return m ? { lat: parseFloat(m[1]), lng: parseFloat(m[2]) } : null;
     };
     const calcDistanceKm = (c1, c2) => {
         const R = 6371, toRad = x => x * Math.PI / 180;
@@ -910,9 +893,8 @@
         if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
             return showToast('נא למלא Owner, Repository ו-Token בהגדרות');
         }
-        const hasLocal = state.activities.length || state.attractions.length || state.flights.length || state.hotels.length || state.expenses.length;
-        if (hasLocal) {
-            const ok = window.confirm(`קיימים נתונים מקומיים (${state.activities.length} פעילויות, ${state.attractions.length} אטרקציות, ${state.hotels.length} מלונות).\nטעינה מ-GitHub תחליף אותם. להמשיך?`);
+        if (hasLocalData()) {
+            const ok = window.confirm('הטעינה תחליף את הנתונים המקומיים. להמשיך?');
             if (!ok) return;
         }
         setSyncStatus('טוען...', 'bg-amber-100 text-amber-800');
@@ -1301,8 +1283,8 @@
         document.getElementById('act-day').value = a.day;
         document.getElementById('act-start').value = a.startTime || '';
         document.getElementById('act-title').value = a.title || '';
-        document.getElementById('act-duration').value = a.duration || '';
-        document.getElementById('act-travel-time').value = a.travelTime || '';
+        document.getElementById('act-duration').value = parseMinutes(a.duration) || '';
+        document.getElementById('act-travel-time').value = parseMinutes(a.travelTime) || '';
         document.getElementById('act-location').value = a.location || '';
         document.getElementById('act-cost').value = a.cost || '';
         document.getElementById('act-currency').value = a.currency || 'ILS';
@@ -1311,6 +1293,8 @@
         showModal('activity-modal');
     };
     window.deleteActivity = (id) => {
+        const item = state.activities.find(x => x.id === id);
+        if (!item || !window.confirm(`למחוק את הפעילות "${item.title}"?`)) return;
         const backup = [...state.activities];
         state.activities = state.activities.filter(x => x.id !== id);
         saveState(); renderAll();
@@ -1335,6 +1319,8 @@
         showModal('attraction-modal');
     };
     window.deleteAttraction = (id) => {
+        const item = state.attractions.find(x => x.id === id);
+        if (!item || !window.confirm(`למחוק את האטרקציה "${item.title}"?`)) return;
         const backup = [...state.attractions];
         state.attractions = state.attractions.filter(x => x.id !== id);
         saveState(); renderAll();
@@ -1348,7 +1334,7 @@
         document.getElementById('act-day').value = state.selectedDay;
         document.getElementById('act-start').value = '10:00';
         document.getElementById('act-title').value = a.title;
-        document.getElementById('act-duration').value = a.duration || '';
+        document.getElementById('act-duration').value = parseMinutes(a.duration) || '';
         document.getElementById('act-location').value = a.address || '';
         document.getElementById('act-cost').value = (a.price !== null && a.price !== undefined) ? a.price : '';
         document.getElementById('act-currency').value = a.currency || 'ILS';
@@ -1373,6 +1359,8 @@
         showModal('flight-modal');
     };
     window.deleteFlight = (id) => {
+        const item = state.flights.find(x => x.id === id);
+        if (!item || !window.confirm(`למחוק את הטיסה "${item.flightNumber || item.airline}"?`)) return;
         const backup = [...state.flights];
         state.flights = state.flights.filter(x => x.id !== id);
         saveState(); renderAll();
@@ -1392,6 +1380,8 @@
         showModal('hotel-modal');
     };
     window.deleteHotel = (id) => {
+        const item = state.hotels.find(x => x.id === id);
+        if (!item || !window.confirm(`למחוק את המלון "${item.name}"?`)) return;
         const backup = [...state.hotels];
         state.hotels = state.hotels.filter(x => x.id !== id);
         saveState(); renderAll();
@@ -1417,15 +1407,19 @@
         const i = state.lists.packing.find(x => x.id == id); if (!i) return;
         const next = window.prompt('עריכת שם פריט ציוד:', i.text);
         if (next === null) return;
-        if (next.trim()) { i.text = next; saveState(); renderLists(); }
+        const cleaned = normalizeItemName(next);
+        if (cleaned) { i.text = cleaned; saveState(); renderLists(); }
     };
     window.editShopping = (id) => {
         const i = state.lists.shopping.find(x => x.id == id); if (!i) return;
         const next = window.prompt('עריכת שם פריט קניות:', i.text);
         if (next === null) return;
-        if (next.trim()) { i.text = next; saveState(); renderLists(); }
+        const cleaned = normalizeItemName(next);
+        if (cleaned) { i.text = cleaned; saveState(); renderLists(); }
     };
     window.deleteExpense = (id) => {
+        const item = state.expenses.find(x => x.id === id);
+        if (!item || !window.confirm(`למחוק את ההוצאה "${item.title}"?`)) return;
         const backup = [...state.expenses];
         state.expenses = state.expenses.filter(x => x.id !== id);
         saveState(); renderAll();
@@ -1437,6 +1431,8 @@
         if (i) { i.bag = (i.bag === 'תיק גב') ? 'מזוודה' : 'תיק גב'; saveState(); renderLists(); showToast(`הועבר ל${i.bag}`); }
     };
     window.deletePacking = (id) => {
+        const item = state.lists.packing.find(x => x.id == id);
+        if (!item || !window.confirm(`למחוק את הפריט "${item.text}"?`)) return;
         const backup = [...state.lists.packing];
         state.lists.packing = state.lists.packing.filter(x => x.id != id);
         saveState(); renderLists();
@@ -1444,6 +1440,8 @@
     };
     window.toggleShopping = (id) => { const i = state.lists.shopping.find(x => x.id == id); if (i) { i.checked = !i.checked; saveState(); renderLists(); } };
     window.deleteShopping = (id) => {
+        const item = state.lists.shopping.find(x => x.id == id);
+        if (!item || !window.confirm(`למחוק את הפריט "${item.text}"?`)) return;
         const backup = [...state.lists.shopping];
         state.lists.shopping = state.lists.shopping.filter(x => x.id != id);
         saveState(); renderLists();
@@ -1523,6 +1521,10 @@
         document.getElementById('import-json-btn').addEventListener('click', () => document.getElementById('import-json-input').click());
         document.getElementById('import-json-input').addEventListener('change', (e) => {
             const f = e.target.files[0]; if (!f) return;
+            if (hasLocalData() && !window.confirm('הטעינה תחליף את הנתונים המקומיים. להמשיך?')) {
+                e.target.value = '';
+                return;
+            }
             const r = new FileReader();
             r.onload = () => {
                 try {
@@ -1575,12 +1577,32 @@
         document.getElementById('activity-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const id = document.getElementById('act-id').value || ('act_' + Date.now());
+            const day = parseInt(document.getElementById('act-day').value, 10);
+            const startTime = document.getElementById('act-start').value;
+            const durMins = parseInt(document.getElementById('act-duration').value, 10) || 0;
+            const trvMins = parseInt(document.getElementById('act-travel-time').value, 10) || 0;
+            const duration = durMins ? formatMinutesHe(durMins) : '';
+            const travelTime = trvMins ? formatMinutesHe(trvMins) : '';
+
+            // בדיקת חפיפת זמנים באותו יום
+            const [sh, sm] = (startTime || '00:00').split(':').map(Number);
+            const sMin = (sh || 0) * 60 + (sm || 0);
+            const eMin = sMin + (durMins || 60);
+            const overlap = state.activities.find(a => {
+                if (a.id === id || a.day !== day || !a.startTime) return false;
+                const [ah, am] = a.startTime.split(':').map(Number);
+                const as = (ah || 0) * 60 + (am || 0);
+                const ae = as + (parseMinutes(a.duration) || 60);
+                return sMin < ae && eMin > as;
+            });
+            if (overlap && !window.confirm(`אזהרה: הפעילות חופפת ל"${overlap.title}" (${overlap.startTime}). לשמור בכל זאת?`)) {
+                return;
+            }
+
             const obj = {
-                id, day: parseInt(document.getElementById('act-day').value, 10),
-                startTime: document.getElementById('act-start').value,
+                id, day, startTime,
                 title: document.getElementById('act-title').value.trim(),
-                duration: document.getElementById('act-duration').value.trim(),
-                travelTime: document.getElementById('act-travel-time').value.trim(),
+                duration, travelTime,
                 location: document.getElementById('act-location').value.trim(),
                 cost: parseFloat(document.getElementById('act-cost').value) || 0,
                 currency: document.getElementById('act-currency').value,
@@ -1657,20 +1679,20 @@
         });
         document.getElementById('packing-add-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            const rawText = document.getElementById('packing-item-input').value;
+            const cleaned = normalizeItemName(document.getElementById('packing-item-input').value);
             const qty = document.getElementById('packing-qty-input').value;
-            if (!rawText.trim()) return;
-            state.lists.packing.push({ id: Date.now() + Math.random(), member: document.getElementById('packing-member-select').value, bag: document.getElementById('packing-bag-select').value, qty: qty ? parseInt(qty, 10) : null, text: qty ? `${qty} ${rawText}` : rawText, checked: false });
+            if (!cleaned) return;
+            state.lists.packing.push({ id: Date.now() + Math.random(), member: document.getElementById('packing-member-select').value, bag: document.getElementById('packing-bag-select').value, qty: qty ? parseInt(qty, 10) : null, text: qty ? `${qty} ${cleaned}` : cleaned, checked: false });
             document.getElementById('packing-item-input').value = ''; document.getElementById('packing-qty-input').value = '';
             saveState(); renderLists();
         });
         document.getElementById('clear-checked-packing-btn').addEventListener('click', () => { state.lists.packing = state.lists.packing.filter(i => !i.checked); saveState(); renderLists(); showToast('הפריטים שנארזו נוקו'); });
         document.getElementById('shopping-add-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            const rawText = document.getElementById('shopping-item-input').value;
+            const cleaned = normalizeItemName(document.getElementById('shopping-item-input').value);
             const qty = document.getElementById('shopping-qty-input').value;
-            if (!rawText.trim()) return;
-            state.lists.shopping.push({ id: Date.now() + Math.random(), qty: qty ? parseInt(qty, 10) : null, text: qty ? `${qty} ${rawText}` : rawText, checked: false });
+            if (!cleaned) return;
+            state.lists.shopping.push({ id: Date.now() + Math.random(), qty: qty ? parseInt(qty, 10) : null, text: qty ? `${qty} ${cleaned}` : cleaned, checked: false });
             document.getElementById('shopping-item-input').value = ''; document.getElementById('shopping-qty-input').value = '';
             saveState(); renderLists();
         });
