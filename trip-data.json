@@ -1,0 +1,27 @@
+{
+  "trip": {
+    "title": "הטיול שלי",
+    "startDate": "",
+    "days": 7
+  },
+  "budget": 0,
+  "rates": {
+    "EUR": 4,
+    "USD": 3.7,
+    "PLN": 0.92
+  },
+  "selectedDay": 1,
+  "selectedExpenseCategory": "הכל",
+  "activities": [],
+  "attractions": [],
+  "flights": [],
+  "hotels": [],
+  "expenses": [],
+  "lists": {
+    "members": [
+      "כללי"
+    ],
+    "packing": [],
+    "shopping": []
+  }
+}
