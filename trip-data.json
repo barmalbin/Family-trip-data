@@ -563,20 +563,6 @@
         "notes": ""
       },
       {
-        "id": "act_1798290103161",
-        "day": 2,
-        "order": 0,
-        "startTime": "10:00",
-        "title": "יציאה לזאקופנה",
-        "duration": "",
-        "travelTime": "1 שעה 32 דקות",
-        "address": "",
-        "coords": "",
-        "cost": 0,
-        "currency": "ILS",
-        "notes": ""
-      },
-      {
         "id": "act_1798290121091",
         "day": 6,
         "order": 0,
@@ -686,18 +672,6 @@
         "cost": 0,
         "currency": "ILS",
         "notes": "צ׳ק־אאוט מהמלון Hampton by Hilton Krakow Airport"
-      },
-      {
-        "id": "a_ci_1798306853411",
-        "hotelId": "ht_1798289501244",
-        "day": 2,
-        "startTime": "15:00",
-        "title": "צ׳ק־אין — APARTHOTEL ROYAL RESORT SPA ZAKOPANE",
-        "duration": "30 דקות",
-        "location": "זקופנה • Grzechowiak Górskie Apartamenty • הזמנה: 40657 • טלפון: +48 500 507 492 • סך 4,846 PLN • מקדמה 1,456 PLN שולמה, יתרה 3,390 PLN עד 28.7.2027, פיקדון נזק מוחזר 500 PLN בהגעה • ביטול עם החזר עד 28.7.2027",
-        "notes": "אישור: 40657",
-        "cost": 0,
-        "currency": "ILS"
       },
       {
         "id": "a_co_1798306854526",
