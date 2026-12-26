@@ -11,7 +11,7 @@
       "USD": 3.3,
       "PLN": 0.8
     },
-    "selectedDay": 10,
+    "selectedDay": 13,
     "selectedExpenseCategory": "הכל",
     "attractions": [
       {
@@ -563,34 +563,6 @@
         "notes": "תשלום אגרה על נסיעה בין מדינות"
       },
       {
-        "id": "act_h_out_1798297552551",
-        "linkedHotelId": "ht_1798289513001",
-        "day": 13,
-        "order": 0,
-        "startTime": "10:00",
-        "title": "צ׳ק־אאוט — Demänová Rezort",
-        "duration": "30 דק׳",
-        "address": "דמנובה • הזמנה: 85404 • סך 2,853.20 EUR • מקדמה 1,406 EUR שולמה • שתי דירות עם ארוחת בוקר",
-        "coords": "",
-        "cost": 0,
-        "currency": "ILS",
-        "notes": "צ׳ק־אאוט מהמלון Demänová Rezort"
-      },
-      {
-        "id": "act_h_in_1798297553756",
-        "linkedHotelId": "ht_1798289523531",
-        "day": 13,
-        "order": 1,
-        "startTime": "15:00",
-        "title": "צ׳ק־אין — Hampton by Hilton Krakow Airport",
-        "duration": "30 דק׳",
-        "address": "קרקוב • טלפון: +48 539 605 073 • אישור: 87838394 • סך 912.38 PLN • ביטול חינם עד 17.8.2027 ב־23:59",
-        "coords": "",
-        "cost": 0,
-        "currency": "ILS",
-        "notes": ""
-      },
-      {
         "id": "act_h_out_1798297553757",
         "linkedHotelId": "ht_1798289523531",
         "day": 14,
@@ -603,30 +575,6 @@
         "cost": 0,
         "currency": "ILS",
         "notes": "צ׳ק־אאוט מהמלון Hampton by Hilton Krakow Airport"
-      },
-      {
-        "id": "a_co_1798306855708",
-        "hotelId": "ht_1798289513001",
-        "day": 13,
-        "startTime": "10:00",
-        "title": "צ׳ק־אאוט — Demänová Rezort",
-        "duration": "30 דקות",
-        "location": "דמנובה • הזמנה: 85404 • סך 2,853.20 EUR • מקדמה 1,406 EUR שולמה • שתי דירות עם ארוחת בוקר",
-        "notes": "אישור: 85404",
-        "cost": 0,
-        "currency": "ILS"
-      },
-      {
-        "id": "a_ci_1798306856306",
-        "hotelId": "ht_1798289523531",
-        "day": 13,
-        "startTime": "15:00",
-        "title": "צ׳ק־אין — Hampton by Hilton Krakow Airport",
-        "duration": "30 דקות",
-        "location": "קרקוב • טלפון: +48 539 605 073 • אישור: 87838394 • סך 912.38 PLN • ביטול חינם עד 17.8.2027 ב־23:59",
-        "notes": "אישור: 87838394",
-        "cost": 0,
-        "currency": "ILS"
       },
       {
         "id": "a_co_1798306856307",
