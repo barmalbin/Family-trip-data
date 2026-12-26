@@ -526,190 +526,6 @@
         <form id="edit-trip-form" class="space-y-3">
             <div><label class="text-xs font-bold text-slate-700">שם הטיול</label><input id="trip-title-input" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div><label class="text-xs font-bold text-slate-700">תאריך</label><input id="fl-date" type="date" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            <div><label class="text-xs font-bold text-slate-700">שעת המראה</label><input id="fl-time" type="time" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div><label class="text-xs font-bold text-slate-700">שעת נחיתה</label><input id="fl-landing" type="time" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            <div><label class="text-xs font-bold text-slate-700">טרמינל</label><input id="fl-terminal" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-        </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור שינויים</button>
-        </form>
-    </div>
-</div>
-
-<!-- מודל אטרקציה -->
-<div id="attraction-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
-    <div class="w-full max-w-[420px] max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-5 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between">
-            <h3 id="attraction-modal-title" class="text-base font-extrabold text-slate-900">אטרקציה חדשה</h3>
-            <button type="button" data-close-modal="attraction-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
-        </div>
-        <form id="attraction-form" class="space-y-3">
-            <input type="hidden" id="attr-id">
-            <div><label class="text-xs font-bold text-slate-700">שם האטרקציה</label><input id="attr-title" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div>
-                    <label class="text-xs font-bold text-slate-700">סוג</label>
-                    <select id="attr-type" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                        <option value="טיול">טיול</option>
-                        <option value="פעילות">פעילות</option>
-                        <option value="מסעדה">מסעדה</option>
-                        <option value="פארק מים">פארק מים</option>
-                        <option value="מוזיאון">מוזיאון</option>
-                        <option value="טבע">טבע</option>
-                        <option value="קניות">קניות</option>
-                        <option value="אחר">אחר</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="text-xs font-bold text-slate-700">זמן פעילות משוער</label>
-                    <input id="attr-duration" placeholder="למשל: שעתיים" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                </div>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="document.getElementById('attr-duration').value='חצי שעה'" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-700">חצי שעה</button>
-                <button type="button" onclick="document.getElementById('attr-duration').value='שעה'" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-700">שעה</button>
-                <button type="button" onclick="document.getElementById('attr-duration').value='שעתיים'" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-700">שעתיים</button>
-                <button type="button" onclick="document.getElementById('attr-duration').value='חצי יום'" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-700">חצי יום</button>
-                <button type="button" onclick="document.getElementById('attr-duration').value='יום שלם'" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-700">יום שלם</button>
-            </div>
-            <div><label class="text-xs font-bold text-slate-700">כתובת / נ.צ</label><input id="attr-address" placeholder="למשל: 49.2867, 19.9634" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">שעות פתיחה</label><input id="attr-hours" placeholder="09:00-18:00" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-                <div><label class="text-xs font-bold text-slate-700">גילאים מומלצים</label><input id="attr-ages" placeholder="לכל המשפחה" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">מחיר (ריק = לא ידוע)</label><input id="attr-price" type="number" step="0.01" min="0" placeholder="0 = חינם" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-                <div><label class="text-xs font-bold text-slate-700">מטבע</label>
-                    <select id="attr-currency" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                        <option value="ILS">₪ ILS</option>
-                        <option value="EUR">€ EUR</option>
-                        <option value="USD">$ USD</option>
-                        <option value="PLN">zł PLN</option>
-                    </select>
-                </div>
-            </div>
-            <div><label class="text-xs font-bold text-slate-700">קישור לאתר / כרטיסים (אופציונלי)</label><input id="attr-link" type="url" placeholder="https://..." class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">אזור / בסיס לינה</label><input id="attr-area" placeholder="למשל: זאקופנה" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-                <div>
-                    <label class="text-xs font-bold text-slate-700">סטטוס</label>
-                    <select id="attr-status" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                        <option value="מתוכנן">מתוכנן</option>
-                        <option value="בוצע">בוצע</option>
-                        <option value="נדחה">נדחה</option>
-                    </select>
-                </div>
-            </div>
-            <div><label class="text-xs font-bold text-slate-700">פירוט על האטרקציה</label><textarea id="attr-details" rows="3" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></textarea></div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור אטרקציה</button>
-        </form>
-    </div>
-</div>
-
-<!-- מודל פעילות בלו"ז -->
-<div id="activity-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
-    <div class="w-full max-w-[400px] max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-5 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between">
-            <h3 id="activity-modal-title" class="text-base font-extrabold text-slate-900">פעילות חדשה</h3>
-            <button type="button" data-close-modal="activity-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
-        </div>
-        <form id="activity-form" class="space-y-3">
-            <input type="hidden" id="act-id">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">יום</label><select id="act-day" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></select></div>
-                <div><label class="text-xs font-bold text-slate-700">שעת התחלה</label><input id="act-start" type="time" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            </div>
-            <div><label class="text-xs font-bold text-slate-700">שם הפעילות</label><input id="act-title" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">משך פעילות (בדקות)</label><input id="act-duration" type="number" min="0" step="5" placeholder="למשל: 90" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-                <div><label class="text-xs font-bold text-slate-700">זמן נסיעה (בדקות)</label><input id="act-travel-time" type="number" min="0" step="5" placeholder="למשל: 35" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            </div>
-            <div><label class="text-xs font-bold text-slate-700">מיקום / נ.צ (lat, lng)</label><input id="act-location" placeholder="50.0647, 19.9450" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">עלות משוערת</label><input id="act-cost" type="number" step="0.01" min="0" placeholder="0" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-                <div><label class="text-xs font-bold text-slate-700">מטבע</label>
-                    <select id="act-currency" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                        <option value="ILS">₪ ILS</option><option value="EUR">€ EUR</option><option value="USD">$ USD</option><option value="PLN">zł PLN</option>
-                    </select>
-                </div>
-            </div>
-            <div><label class="text-xs font-bold text-slate-700">הערות</label><textarea id="act-notes" rows="2" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></textarea></div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור פעילות</button>
-        </form>
-    </div>
-</div>
-
-<!-- מודל טיסה -->
-<div id="flight-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
-    <div class="w-full max-w-[400px] max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-5 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between">
-            <h3 id="flight-modal-title" class="text-base font-extrabold text-slate-900">הוספת טיסה</h3>
-            <button type="button" data-close-modal="flight-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
-        </div>
-        <form id="flight-form" class="space-y-3">
-            <input type="hidden" id="fl-id">
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">חברת תעופה</label><input id="fl-airline" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-                <div><label class="text-xs font-bold text-slate-700">מספר טיסה</label><input id="fl-number" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">מאיפה</label><input id="fl-from" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-                <div><label class="text-xs font-bold text-slate-700">לאן</label><input id="fl-to" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">תאריך</label><input id="fl-date" type="date" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-                <div><label class="text-xs font-bold text-slate-700">שעת המראה</label><input id="fl-time" type="time" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">שעת נחיתה</label><input id="fl-landing" type="time" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-                <div><label class="text-xs font-bold text-slate-700">טרמינל</label><input id="fl-terminal" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">מושבים</label><input id="fl-seats" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-                <div><label class="text-xs font-bold text-slate-700">קוד הזמנה (PNR)</label><input id="fl-pnr" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור טיסה</button>
-        </form>
-    </div>
-</div>
-
-<!-- מודל מלון -->
-<div id="hotel-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
-    <div class="w-full max-w-[400px] max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-5 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between">
-            <h3 id="attraction-modal-title" class="text-base font-extrabold text-slate-900">אטרקציה חדשה</h3>
-            <button type="button" data-close-modal="attraction-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
-        </div>
-        <form id="attraction-form" class="space-y-3">
-            <input type="hidden" id="ht-id">
-            <div><label class="text-xs font-bold text-slate-700">שם המלון</label><input id="ht-name" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            <div><label class="text-xs font-bold text-slate-700">כתובת</label><input id="ht-address" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">צ׳ק־אין</label><input id="ht-checkin" type="date" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-                <div><label class="text-xs font-bold text-slate-700">צ׳ק־אאוט</label><input id="ht-checkout" type="date" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">טלפון</label><input id="ht-phone" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-                <div><label class="text-xs font-bold text-slate-700">מספר אישור</label><input id="ht-confirm" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            </div>
-            <div><label class="text-xs font-bold text-slate-700">תאריך אחרון לביטול חינם</label><input id="ht-cancel" type="date" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור מלון</button>
-        </form>
-    </div>
-</div>
-
-<!-- מודל הוצאה -->
-<div id="expense-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
-    <div class="w-full max-w-[400px] max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-5 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-slate-900">עריכת פרטי טיול</h3>
-            <button type="button" data-close-modal="edit-trip-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
-        </div>
-        <form id="edit-trip-form" class="space-y-3">
-            <div><label class="text-xs font-bold text-slate-700">שם הטיול</label><input id="trip-title-input" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div><label class="text-xs font-bold text-slate-700">תאריך יציאה</label><input id="trip-start-input" type="date" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
                 <div><label class="text-xs font-bold text-slate-700">מספר ימים</label><input id="trip-days-input" type="number" min="1" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
             </div>
@@ -779,18 +595,152 @@
     </div>
 </div>
 
+<!-- מודל הגדרות תקציב ושערי המרה -->
+<div id="budget-settings-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
+    <div class="w-full max-w-[400px] bg-white rounded-3xl p-5 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-slate-900">הגדרות תקציב ושערי המרה</h3>
+            <button type="button" data-close-modal="budget-settings-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <form id="budget-settings-form" class="space-y-3">
+            <div><label class="text-xs font-bold text-slate-700">תקציב כולל (₪)</label><input id="input-total-budget" type="number" step="1" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+            <div class="grid grid-cols-3 gap-2">
+                <div><label class="text-[11px] font-bold text-slate-700">אירו (EUR)</label><input id="input-rate-eur" type="number" step="0.01" class="w-full mt-1 border border-slate-300 rounded-xl px-2 py-2 text-sm"></div>
+                <div><label class="text-[11px] font-bold text-slate-700">דולר (USD)</label><input id="input-rate-usd" type="number" step="0.01" class="w-full mt-1 border border-slate-300 rounded-xl px-2 py-2 text-sm"></div>
+                <div><label class="text-[11px] font-bold text-slate-700">זלוטי (PLN)</label><input id="input-rate-pln" type="number" step="0.01" class="w-full mt-1 border border-slate-300 rounded-xl px-2 py-2 text-sm"></div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור הגדרות</button>
+        </form>
+    </div>
+</div>
+
+<!-- מודל אטרקציה -->
+<div id="attraction-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
+    <div class="w-full max-w-[420px] max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-5 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+            <h3 id="attraction-modal-title" class="text-base font-extrabold text-slate-900">אטרקציה חדשה</h3>
+            <button type="button" data-close-modal="attraction-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <form id="attraction-form" class="space-y-3">
+            <input type="hidden" id="attr-id">
+            <div><label class="text-xs font-bold text-slate-700">שם האטרקציה</label><input id="attr-title" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <div><label class="text-xs font-bold text-slate-700">סוג</label>
+                    <select id="attr-type" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                        <option value="טיול">טיול</option><option value="פעילות">פעילות</option><option value="מסעדה">מסעדה</option>
+                        <option value="פארק מים">פארק מים</option><option value="מוזיאון">מוזיאון</option><option value="טבע">טבע</option>
+                        <option value="קניות">קניות</option><option value="אחר">אחר</option>
+                    </select>
+                </div>
+                <div><label class="text-xs font-bold text-slate-700">סטטוס</label>
+                    <select id="attr-status" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                        <option value="מתוכנן">מתוכנן</option><option value="בוצע">בוצע</option><option value="נדחה">נדחה</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <div><label class="text-xs font-bold text-slate-700">משך משוער</label><input id="attr-duration" placeholder="למשל: שעתיים" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+                <div><label class="text-xs font-bold text-slate-700">אזור / בסיס לינה</label><input id="attr-area" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+            </div>
+            <div><label class="text-xs font-bold text-slate-700">כתובת / נ.צ</label><input id="attr-address" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <div><label class="text-xs font-bold text-slate-700">שעות פתיחה</label><input id="attr-hours" placeholder="09:00-18:00" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
+                <div><label class="text-xs font-bold text-slate-700">גילאים מומלצים</label><input id="attr-ages" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <div><label class="text-xs font-bold text-slate-700">מחיר (ריק = לא ידוע)</label><input id="attr-price" type="number" step="0.01" min="0" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+                <div><label class="text-xs font-bold text-slate-700">מטבע</label>
+                    <select id="attr-currency" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                        <option value="ILS">₪ ILS</option><option value="EUR">€ EUR</option><option value="USD">$ USD</option><option value="PLN">zł PLN</option>
+                    </select>
+                </div>
+            </div>
+            <div><label class="text-xs font-bold text-slate-700">קישור לאתר / כרטיסים</label><input id="attr-link" type="url" placeholder="https://..." class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
+            <div><label class="text-xs font-bold text-slate-700">פירוט</label><textarea id="attr-details" rows="2" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></textarea></div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור אטרקציה</button>
+        </form>
+    </div>
+</div>
+
+<!-- מודל פעילות -->
+<div id="activity-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
+    <div class="w-full max-w-[400px] max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-5 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+            <h3 id="activity-modal-title" class="text-base font-extrabold text-slate-900">פעילות חדשה</h3>
+            <button type="button" data-close-modal="activity-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <form id="activity-form" class="space-y-3">
+            <input type="hidden" id="act-id">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div><label class="text-xs font-bold text-slate-700">יום</label><select id="act-day" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></select></div>
+                <div><label class="text-xs font-bold text-slate-700">שעת התחלה</label><input id="act-start" type="time" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
+            </div>
+            <div><label class="text-xs font-bold text-slate-700">שם הפעילות</label><input id="act-title" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <div><label class="text-xs font-bold text-slate-700">משך פעילות (דקות)</label><input id="act-duration" type="number" min="0" placeholder="120" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+                <div><label class="text-xs font-bold text-slate-700">זמן נסיעה (דקות)</label><input id="act-travel-time" type="number" min="0" placeholder="30" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+            </div>
+            <div><label class="text-xs font-bold text-slate-700">מיקום / נ.צ</label><input id="act-location" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <div><label class="text-xs font-bold text-slate-700">עלות</label><input id="act-cost" type="number" step="0.01" min="0" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+                <div><label class="text-xs font-bold text-slate-700">מטבע</label>
+                    <select id="act-currency" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                        <option value="ILS">₪ ILS</option><option value="EUR">€ EUR</option><option value="USD">$ USD</option><option value="PLN">zł PLN</option>
+                    </select>
+                </div>
+            </div>
+            <div><label class="text-xs font-bold text-slate-700">הערות</label><textarea id="act-notes" rows="2" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></textarea></div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור פעילות</button>
+        </form>
+    </div>
+</div>
+
+<!-- מודל טיסה -->
+<div id="flight-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
+    <div class="w-full max-w-[400px] max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-5 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+            <h3 id="flight-modal-title" class="text-base font-extrabold text-slate-900">הוספת טיסה</h3>
+            <button type="button" data-close-modal="flight-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <form id="flight-form" class="space-y-3">
+            <input type="hidden" id="fl-id">
+            <div class="grid grid-cols-2 gap-2.5">
+                <div><label class="text-xs font-bold text-slate-700">חברת תעופה</label><input id="fl-airline" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+                <div><label class="text-xs font-bold text-slate-700">מספר טיסה</label><input id="fl-number" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <div><label class="text-xs font-bold text-slate-700">מאיפה</label><input id="fl-from" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+                <div><label class="text-xs font-bold text-slate-700">לאן</label><input id="fl-to" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div><label class="text-xs font-bold text-slate-700">תאריך</label><input id="fl-date" type="date" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
+                <div><label class="text-xs font-bold text-slate-700">שעת המראה</label><input id="fl-time" type="time" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div><label class="text-xs font-bold text-slate-700">שעת נחיתה</label><input id="fl-landing" type="time" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
+                <div><label class="text-xs font-bold text-slate-700">טרמינל</label><input id="fl-terminal" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <div><label class="text-xs font-bold text-slate-700">מושבים</label><input id="fl-seats" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
+                <div><label class="text-xs font-bold text-slate-700">קוד הזמנה (PNR)</label><input id="fl-pnr" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור טיסה</button>
+        </form>
+    </div>
+</div>
+
 <script>
-    const STATE_KEY = 'trip_planner_github_state_v2';
-    const GH_KEY = 'trip_planner_github_config_v2';
+    const STATE_KEY = 'trip_planner_gh_state_v1';
+    const GH_KEY = 'trip_planner_gh_config_v1';
 
     const DEFAULT_STATE = {
-        trip: { title: 'הטיול המשפחתי שלנו', startDate: new Date().toISOString().slice(0, 10), days: 7 },
+        trip: { title: 'הטיול המשפחתי שלנו', startDate: '2027-08-10', days: 14 },
         budget: 0,
-        rates: { EUR: 4.0, USD: 3.7, PLN: 0.92 },
+        rates: { EUR: 3.5, USD: 3.3, PLN: 0.8 },
         selectedDay: 1,
         selectedExpenseCategory: 'הכל',
-        attractions: [],
         activities: [],
+        attractions: [],
         flights: [],
         hotels: [],
         expenses: [],
@@ -801,39 +751,82 @@
         try {
             const raw = localStorage.getItem(STATE_KEY);
             if (!raw) return structuredClone(DEFAULT_STATE);
-            const parsed = JSON.parse(raw);
-            return {
-                ...DEFAULT_STATE, ...parsed,
-                lists: { ...DEFAULT_STATE.lists, ...(parsed.lists || {}) },
-                attractions: parsed.attractions || [],
-                activities: parsed.activities || [],
-                flights: parsed.flights || [],
-                hotels: parsed.hotels || [],
-                expenses: parsed.expenses || []
-            };
+            const p = JSON.parse(raw);
+            return { ...DEFAULT_STATE, ...p, lists: { ...DEFAULT_STATE.lists, ...(p.lists || {}) } };
         } catch { return structuredClone(DEFAULT_STATE); }
     })();
 
     let ghConfig = (() => {
         try {
             const raw = localStorage.getItem(GH_KEY);
-            return raw ? JSON.parse(raw) : { owner: '', repo: '', branch: 'main', path: 'trip-data.json', token: '', autoSync: true };
-        } catch { return { owner: '', repo: '', branch: 'main', path: 'trip-data.json', token: '', autoSync: true }; }
+            return raw ? JSON.parse(raw) : { owner: '', repo: '', branch: 'main', path: 'trip-data.json', token: '', autoSync: false };
+        } catch { return { owner: '', repo: '', branch: 'main', path: 'trip-data.json', token: '', autoSync: false }; }
     })();
 
     let undoStack = null;
     let toastTimer = null;
-    let syncTimer = null;
 
     const saveGhConfig = () => localStorage.setItem(GH_KEY, JSON.stringify(ghConfig));
     const saveState = (skipSync = false) => {
         localStorage.setItem(STATE_KEY, JSON.stringify(state));
         if (!skipSync && ghConfig.autoSync && ghConfig.owner && ghConfig.repo && ghConfig.token) {
-            clearTimeout(syncTimer);
-            setSyncStatus('ממתין...', 'bg-amber-100 text-amber-800');
-            syncTimer = setTimeout(() => pushToGitHub(true), 1200);
+            pushToGitHub(true);
         }
     };
+
+    const normalizeItemName = (s) => String(s || '').trim().replace(/\s+/g, ' ');
+    const hasLocalData = () => (state.activities.length || state.attractions.length || state.flights.length || state.hotels.length || state.expenses.length || state.lists.packing.length || state.lists.shopping.length) > 0;
+    const formatMoneyILS = (v) => '₪' + Math.round(v || 0).toLocaleString('he-IL');
+    const toILS = (amount, currency) => {
+        const val = parseFloat(amount) || 0;
+        if (!currency || currency === 'ILS') return val;
+        return val * ((state.rates && parseFloat(state.rates[currency])) || 1);
+    };
+    const getDateForDay = (day) => {
+        const d = new Date((state.trip.startDate || '2027-08-10') + 'T00:00:00');
+        d.setDate(d.getDate() + (day - 1));
+        return d;
+    };
+    const formatDateUniform = (d) => {
+        if (!d || isNaN(d.getTime())) return '';
+        return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`;
+    };
+    const formatIsoDateUniform = (iso) => {
+        if (!iso || typeof iso !== 'string') return '';
+        const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        return m ? `${m[3]}.${m[2]}.${m[1]}` : iso;
+    };
+    const parseMinutes = (text) => {
+        if (text === null || text === undefined || text === '') return 0;
+        if (typeof text === 'number') return text;
+        const s = String(text).trim();
+        let mins = 0;
+        const hrs = s.match(/(\d+(?:\.\d+)?)\s*שע/);
+        if (hrs) mins += Math.round(parseFloat(hrs[1]) * 60);
+        else if (/שעתיים/.test(s)) mins += 120;
+        else if (/שעה/.test(s)) mins += 60;
+        const m = s.match(/(\d+)\s*דק/);
+        if (m) mins += parseInt(m[1], 10);
+        if (!mins && /^\d+$/.test(s)) mins = parseInt(s, 10);
+        return mins;
+    };
+    const formatMinutesHe = (total) => {
+        if (!total) return '0 דק׳';
+        const h = Math.floor(total / 60), m = total % 60;
+        if (h && m) return `${h} שע׳ ו-${m} דק׳`;
+        if (h) return h === 1 ? 'שעה' : (h === 2 ? 'שעתיים' : `${h} שעות`);
+        return `${m} דק׳`;
+    };
+    const calcEndTime = (startTime, durationText) => {
+        if (!startTime || !durationText) return '';
+        const mins = parseMinutes(durationText);
+        if (!mins) return '';
+        const [h, m] = startTime.split(':').map(Number);
+        const total = (h || 0) * 60 + (m || 0) + mins;
+        return `${String(Math.floor(total / 60) % 24).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+    };
+    const estimateTravelMinutes = () => null;
+    const getDayActivities = (day) => (state.activities || []).filter(a => a.day === day).sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
 
     const setSyncStatus = (text, cls = 'bg-slate-200 text-slate-700') => {
         const el = document.getElementById('sync-status-pill');
@@ -842,225 +835,116 @@
         el.className = `inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${cls}`;
     };
 
-    const showToast = (msg, undoFn = null) => {
+    const showToast = (msg, onUndo = null) => {
         const bar = document.getElementById('toast-bar');
         const msgEl = document.getElementById('toast-msg');
         const undoBtn = document.getElementById('toast-undo-btn');
+        if (!bar || !msgEl || !undoBtn) return;
         msgEl.textContent = msg;
-        undoStack = undoFn;
-        undoBtn.classList.toggle('hidden', !undoFn);
-        bar.classList.remove('hidden'); bar.classList.add('flex');
+        undoStack = onUndo;
+        undoBtn.classList.toggle('hidden', !onUndo);
+        bar.classList.remove('hidden');
+        bar.classList.add('flex');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => { bar.classList.add('hidden'); bar.classList.remove('flex'); undoStack = null; }, undoFn ? 5000 : 2800);
+        toastTimer = setTimeout(() => { bar.classList.add('hidden'); bar.classList.remove('flex'); undoStack = null; }, 4500);
     };
 
-    const formatMoneyILS = (v) => '₪' + Math.round(v || 0).toLocaleString('he-IL');
-    const toILS = (amount, currency) => {
-        const val = parseFloat(amount) || 0;
-        if (!currency || currency === 'ILS') return val;
-        return val * ((state.rates && parseFloat(state.rates[currency])) || 1);
-    };
-    const getDateForDay = (day) => {
-        const d = new Date(state.trip.startDate + 'T00:00:00');
-        d.setDate(d.getDate() + (day - 1));
-        return d;
-    };
-    const formatDateUniform = (d) => {
-        if (!d || isNaN(d.getTime())) return '';
-        const dd = String(d.getDate()).padStart(2, '0');
-        const mm = String(d.getMonth() + 1).padStart(2, '0');
-        const yyyy = d.getFullYear();
-        return `${dd}.${mm}.${yyyy}`;
-    };
-    const formatIsoDateUniform = (iso) => {
-        if (!iso) return '';
-        const m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);
-        if (!m) return String(iso);
-        return `${m[3]}.${m[2]}.${m[1]}`;
-    };
-    const normalizeItemName = (str) => String(str ?? '').trim().replace(/\s{2,}/g, ' ');
-    const hasLocalData = () => (state.attractions?.length || state.flights?.length || state.hotels?.length || state.activities?.length || state.expenses?.length || state.lists?.packing?.length || state.lists?.shopping?.length) > 0;
-    const parseCoords = (str) => {
-        if (!str) return null;
-        const m = String(str).match(/(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
-        return m ? { lat: parseFloat(m[1]), lng: parseFloat(m[2]) } : null;
-    };
-    const calcDistanceKm = (c1, c2) => {
-        const R = 6371, toRad = x => x * Math.PI / 180;
-        const dLat = toRad(c2.lat - c1.lat), dLon = toRad(c2.lng - c1.lng);
-        const a = Math.sin(dLat/2)**2 + Math.cos(toRad(c1.lat))*Math.cos(toRad(c2.lat))*Math.sin(dLon/2)**2;
-        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    };
-    const estimateTravelMinutes = (loc1, loc2) => {
-        const c1 = parseCoords(loc1), c2 = parseCoords(loc2);
-        if (!c1 || !c2) return null;
-        const km = calcDistanceKm(c1, c2);
-        if (km < 0.2) return 2;
-        return Math.max(5, Math.round((km * 1.25 / 55) * 60));
-    };
-    const parseMinutes = (str) => {
-        if (!str) return 0;
-        const s = String(str);
-        if (/חצי שעה/.test(s)) return 30;
-        if (/חצי יום/.test(s)) return 240;
-        if (/יום שלם/.test(s)) return 480;
-        if (/שעתיים/.test(s)) return 120;
-        let m = 0;
-        const hm = s.match(/(\d+(?:\.\d+)?)\s*שע/);
-        if (hm) m += Math.round(parseFloat(hm[1]) * 60);
-        else if (/שעה/.test(s)) m += 60;
-        const mm = s.match(/(\d+)\s*דק/);
-        if (mm) m += parseInt(mm[1], 10);
-        if (!m && /^\d+$/.test(s.trim())) m = parseInt(s.trim(), 10);
-        return m;
-    };
-    const formatMinutesHe = (mins) => {
-        if (!mins) return '0 דק׳';
-        const h = Math.floor(mins / 60), m = mins % 60;
-        if (h && m) return `${h} שע׳ ו-${m} דק׳`;
-        if (h) return h === 1 ? 'שעה' : (h === 2 ? 'שעתיים' : `${h} שעות`);
-        return `${m} דק׳`;
-    };
-    const calcEndTime = (startTime, durationStr) => {
-        if (!startTime) return '';
-        const mins = parseMinutes(durationStr);
-        if (!mins) return '';
-        const [h, m] = startTime.split(':').map(Number);
-        const total = h * 60 + m + mins;
-        return `${String(Math.floor(total / 60) % 24).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
-    };
-    const getDayActivities = (day) => state.activities.filter(a => a.day === day).sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
-
-    // --- GitHub Sync ---
-    async function ghRequest(url, options = {}) {
-        const res = await fetch(url, {
-            ...options,
-            cache: 'no-store',
-            headers: {
-                'Authorization': `token ${ghConfig.token}`,
-                'Accept': 'application/vnd.github.v3+json',
-                ...(options.headers || {})
-            }
-        });
-        return res;
+    async function ghApiFetch(url, opts = {}) {
+        const headers = { 'Authorization': `Bearer ${ghConfig.token}`, 'Accept': 'application/vnd.github+json', ...(opts.headers || {}) };
+        return fetch(url, { ...opts, headers, cache: 'no-store' });
     }
-
     async function pullFromGitHub() {
-        if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
-            return showToast('נא למלא Owner, Repository ו-Token בהגדרות');
-        }
-        if (hasLocalData()) {
-            const ok = window.confirm('הטעינה תחליף את הנתונים המקומיים. להמשיך?');
-            if (!ok) return;
-        }
+        if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) return showToast('נא למלא פרטי GitHub');
+        if (hasLocalData() && !window.confirm('הטעינה תחליף את הנתונים המקומיים. להמשיך?')) return;
         setSyncStatus('טוען...', 'bg-amber-100 text-amber-800');
         try {
-            const url = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/${ghConfig.path}?ref=${ghConfig.branch}&t=${Date.now()}`;
-            const res = await ghRequest(url);
+            const res = await ghApiFetch(`https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/${ghConfig.path}?ref=${ghConfig.branch}&t=${Date.now()}`);
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const data = await res.json();
-            const binary = atob(data.content.replace(/\s/g, ''));
-            const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
-            const text = new TextDecoder().decode(bytes);
-            const parsed = JSON.parse(text);
-            state = { ...DEFAULT_STATE, ...(parsed.state || parsed), lists: { ...DEFAULT_STATE.lists, ...(parsed.lists || parsed.listsState || {}) } };
+            const text = decodeURIComponent(escape(atob(data.content.replace(/\n/g, ''))));
+            const p = JSON.parse(text);
+            state = { ...DEFAULT_STATE, ...(p.state || p), lists: { ...DEFAULT_STATE.lists, ...(p.lists || p.listsState || {}) } };
             saveState(true); renderAll();
-            setSyncStatus('נשמר ' + new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }), 'bg-emerald-100 text-emerald-800');
-            showToast('הנתונים נטענו מ-GitHub בהצלחה!');
+            setSyncStatus('נשמר ✓', 'bg-emerald-100 text-emerald-800');
+            showToast('הנתונים נטענו מ-GitHub!');
         } catch (err) {
-            setSyncStatus('שגיאת סנכרון', 'bg-rose-100 text-rose-800');
-            showToast(`שגיאה בטעינה מ-GitHub: ${err.message}`);
+            setSyncStatus('שגיאה', 'bg-rose-100 text-rose-700');
+            showToast('שגיאה בטעינה מ-GitHub');
         }
     }
-
-    async function pushToGitHub(isAuto = false, retry = 0) {
-        if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
-            if (!isAuto) showToast('נא להגדיר חיבור GitHub קודם');
-            return;
-        }
+    async function pushToGitHub(silent = false, retry = 0) {
+        if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) return;
         setSyncStatus('שומר...', 'bg-amber-100 text-amber-800');
         try {
-            const baseUrl = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/${ghConfig.path}`;
+            const url = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/${ghConfig.path}`;
             let sha = null;
-            const getRes = await ghRequest(`${baseUrl}?ref=${ghConfig.branch}&t=${Date.now()}`);
+            const getRes = await ghApiFetch(`${url}?ref=${ghConfig.branch}&t=${Date.now()}`);
             if (getRes.ok) { const gd = await getRes.json(); sha = gd.sha; }
             const payload = JSON.stringify({ state, listsState: state.lists }, null, 2);
-            const b64 = btoa(unescape(encodeURIComponent(payload)));
-            const putRes = await ghRequest(baseUrl, {
+            const content = btoa(unescape(encodeURIComponent(payload)));
+            const putRes = await ghApiFetch(url, {
                 method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: `Update trip data (${new Date().toISOString()})`, content: b64, branch: ghConfig.branch, ...(sha ? { sha } : {}) })
+                body: JSON.stringify({ message: 'Update trip data', content, branch: ghConfig.branch, ...(sha ? { sha } : {}) })
             });
             if (putRes.status === 409 && retry < 2) {
-                await new Promise(r => setTimeout(r, 700));
-                return pushToGitHub(isAuto, retry + 1);
+                await new Promise(r => setTimeout(r, 400));
+                return pushToGitHub(silent, retry + 1);
             }
             if (!putRes.ok) throw new Error(`HTTP ${putRes.status}`);
-            const tStr = new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
-            setSyncStatus(`נשמר ${tStr}`, 'bg-emerald-100 text-emerald-800');
-            if (!isAuto) showToast('הגיבוי נשמר ב-GitHub!');
+            setSyncStatus('נשמר ✓', 'bg-emerald-100 text-emerald-800');
+            if (!silent) showToast('הנתונים גובו ל-GitHub!');
         } catch (err) {
-            setSyncStatus('שגיאת שמירה', 'bg-rose-100 text-rose-800');
-            if (!isAuto) showToast(`שגיאה בגיבוי: ${err.message}`);
+            setSyncStatus('שגיאת סנכרון', 'bg-rose-100 text-rose-700');
+            if (!silent) showToast('שגיאה בגיבוי ל-GitHub');
         }
     }
 
-    // --- Render Functions ---
     function updateHeaderAndCountdown() {
-        document.getElementById('trip-title-display').textContent = state.trip.title;
-        const start = getDateForDay(1), end = getDateForDay(state.trip.days);
-        document.querySelector('#trip-dates-display span').textContent = `${formatDateUniform(start)} - ${formatDateUniform(end)} (${state.trip.days} ימים)`;
+        document.getElementById('trip-title-display').textContent = state.trip.title || 'הטיול שלנו';
+        const start = getDateForDay(1), end = getDateForDay(state.trip.days || 1);
+        const span = document.querySelector('#trip-dates-display span');
+        if (span) span.textContent = `${formatDateUniform(start)} - ${formatDateUniform(end)} (${state.trip.days} ימים)`;
+
         const diff = start.getTime() - Date.now();
         const badge = document.getElementById('countdown-status-badge');
         if (diff <= 0) {
-            ['cd-days', 'cd-hours', 'cd-minutes'].forEach(id => document.getElementById(id).textContent = '00');
-            badge.textContent = 'הטיול יצא לדרך!';
+            document.getElementById('cd-days').textContent = '00';
+            document.getElementById('cd-hours').textContent = '00';
+            document.getElementById('cd-minutes').textContent = '00';
+            if (badge) badge.textContent = 'הטיול יצא לדרך!';
         } else {
             document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
             document.getElementById('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
             document.getElementById('cd-minutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-            badge.textContent = 'ממתינים להמראה';
+            if (badge) badge.textContent = 'ממתינים להמראה';
         }
     }
 
     function renderHome() {
         updateHeaderAndCountdown();
         document.getElementById('summary-days').textContent = `${state.trip.days} ימים`;
-        document.getElementById('summary-attractions').textContent = `${state.attractions.length}`;
-        document.getElementById('summary-travel').textContent = `${state.flights.length} טיסות • ${state.hotels.length} מלונות`;
+        document.getElementById('summary-attractions').textContent = String((state.attractions || []).length);
+        document.getElementById('summary-travel').textContent = `${(state.flights || []).length} טיסות • ${(state.hotels || []).length} מלונות`;
         document.getElementById('summary-budget').textContent = formatMoneyILS(state.budget);
-        const totalExp = state.expenses.reduce((s, e) => s + toILS(e.amount, e.currency), 0);
-        const bPct = state.budget > 0 ? Math.min(100, Math.round((totalExp / state.budget) * 100)) : 0;
-        document.getElementById('home-budget-pct').textContent = `${bPct}%`;
-        const openP = (state.lists.packing || []).filter(i => !i.checked).length;
-        const openS = (state.lists.shopping || []).filter(i => !i.checked).length;
-        document.getElementById('home-open-tasks').textContent = `${openP} ציוד • ${openS} קניות`;
+        const totalExp = (state.expenses || []).reduce((s, e) => s + toILS(e.amount, e.currency), 0);
+        const pct = state.budget > 0 ? Math.min(100, Math.round((totalExp / state.budget) * 100)) : 0;
+        document.getElementById('home-budget-pct').textContent = `${pct}%`;
+        const openPack = (state.lists?.packing || []).filter(i => !i.checked).length;
+        const openShop = (state.lists?.shopping || []).filter(i => !i.checked).length;
+        document.getElementById('home-open-tasks').textContent = `${openPack} ציוד • ${openShop} קניות`;
 
-        const now = new Date();
-        const datedActs = state.activities.map(a => {
-            const d = getDateForDay(a.day);
-            const [hh, mm] = (a.startTime || '00:00').split(':').map(Number);
-            d.setHours(hh || 0, mm || 0, 0, 0);
-            return { ...a, _dt: d };
-        }).sort((a, b) => a._dt - b._dt);
-        const nextAct = datedActs.find(a => a._dt >= now) || datedActs[0];
-        const targetDay = nextAct ? nextAct.day : 1;
-        const dayActs = getDayActivities(targetDay);
-        document.getElementById('home-agenda-subtitle').textContent = `יום ${targetDay} • ${formatDateUniform(getDateForDay(targetDay))}`;
-
+        const dayActs = getDayActivities(state.selectedDay);
+        document.getElementById('home-agenda-subtitle').textContent = `יום ${state.selectedDay} • ${formatDateUniform(getDateForDay(state.selectedDay))}`;
         const nextUp = document.getElementById('next-up-container');
         const listEl = document.getElementById('upcoming-agenda-list');
         if (!dayActs.length) {
-            nextUp.innerHTML = `<div class="dark-subcard p-3 text-center text-xs text-slate-500">אין פעילויות מתוכננות עדיין</div>`;
+            nextUp.innerHTML = `<div class="dark-subcard p-3 text-center text-xs text-slate-500">אין פעילויות מתוכננות ליום זה</div>`;
             listEl.innerHTML = '';
             return;
         }
         const first = dayActs[0];
         nextUp.innerHTML = `<div class="next-up-card rounded-2xl p-3.5 space-y-1.5">
-            <div class="flex items-center justify-between">
-                <span class="text-[10px] font-bold text-turquoise-darker bg-turquoise-light px-2 py-0.5 rounded-full">הפעילות הבאה</span>
-                <span class="text-xs font-extrabold text-slate-900" dir="ltr">${first.startTime || '--:--'}</span>
-            </div>
+            <div class="flex items-center justify-between"><span class="text-[10px] font-bold text-turquoise-darker bg-white/70 px-2 py-0.5 rounded-full">הבא בתור</span><span class="text-xs font-extrabold text-slate-900" dir="ltr">${first.startTime || '--:--'}</span></div>
             <div class="text-sm font-extrabold text-slate-900">${first.title}</div>
             ${first.duration ? `<div class="text-[11px] text-slate-600">משך: ${first.duration}</div>` : ''}
         </div>`;
