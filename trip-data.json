@@ -10,7 +10,7 @@
     "USD": 3.3,
     "PLN": 0.8
   },
-  "selectedDay": 6,
+  "selectedDay": 1,
   "selectedExpenseCategory": "הכל",
   "activities": [
     {
@@ -99,7 +99,6 @@
     },
     {
       "id": "act_h_in_1798297549293",
-      "linkedHotelId": "ht_1798289491529",
       "day": 1,
       "order": 3,
       "startTime": "15:00",
@@ -109,7 +108,7 @@
       "coords": "",
       "cost": 0,
       "currency": "ILS",
-      "notes": ""
+      "notes": "מוניות 15 זלוטי למבוגר\nסהכ 30"
     },
     {
       "id": "act_h_out_1798297549294",
