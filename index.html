@@ -99,7 +99,24 @@
         input[type="date"], input[type="time"], select, input, textarea {
             min-width: 0;
             max-width: 100%;
+            width: 100%;
             box-sizing: border-box;
+        }
+        input[type="date"], input[type="time"] {
+            -webkit-appearance: none;
+            appearance: none;
+            display: block;
+            overflow: hidden;
+        }
+        input[type="checkbox"] { width: auto; }
+        body.read-only-mode .edit-only { display: none !important; }
+        body.read-only-mode #github-settings-form input,
+        body.read-only-mode #github-settings-form button,
+        body.read-only-mode #gh-pull-btn,
+        body.read-only-mode #gh-push-btn,
+        body.read-only-mode #import-json-btn {
+            pointer-events: none;
+            opacity: 0.5;
         }
         body.read-only-mode .edit-only { display: none !important; }
         @media (min-width: 768px) {
@@ -508,9 +525,13 @@
         <form id="edit-trip-form" class="space-y-3">
             <div><label class="text-xs font-bold text-slate-700">שם הטיול</label><input id="trip-title-input" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">תאריך יציאה</label><input id="trip-start-input" type="date" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-                <div><label class="text-xs font-bold text-slate-700">מספר ימים</label><input id="trip-days-input" type="number" min="1" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            </div>
+            <div><label class="text-xs font-bold text-slate-700">תאריך</label><input id="fl-date" type="date" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
+            <div><label class="text-xs font-bold text-slate-700">שעת המראה</label><input id="fl-time" type="time" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div><label class="text-xs font-bold text-slate-700">שעת נחיתה</label><input id="fl-landing" type="time" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
+            <div><label class="text-xs font-bold text-slate-700">טרמינל</label><input id="fl-terminal" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+        </div>
             <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור שינויים</button>
         </form>
     </div>
@@ -820,10 +841,10 @@
         return d;
     };
     const formatDateUniform = (d) => d.toLocaleDateString('he-IL', { day: '2-digit', month: '2-digit', year: 'numeric' });
-    const parseCoords = (str) => {
-        if (!str) return null;
-        const m = String(str).match(/(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
-        return m ? { lat: parseFloat(m[1]), lng: parseFloat(m[2]) } : null;
+    const formatIsoDateUniform = (iso) => {
+        if (!iso || typeof iso !== 'string') return '';
+        const p = iso.split('-');
+        return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : iso;
     };
     const calcDistanceKm = (c1, c2) => {
         const R = 6371, toRad = x => x * Math.PI / 180;
@@ -888,6 +909,11 @@
     async function pullFromGitHub() {
         if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
             return showToast('נא למלא Owner, Repository ו-Token בהגדרות');
+        }
+        const hasLocal = state.activities.length || state.attractions.length || state.flights.length || state.hotels.length || state.expenses.length;
+        if (hasLocal) {
+            const ok = window.confirm(`קיימים נתונים מקומיים (${state.activities.length} פעילויות, ${state.attractions.length} אטרקציות, ${state.hotels.length} מלונות).\nטעינה מ-GitHub תחליף אותם. להמשיך?`);
+            if (!ok) return;
         }
         setSyncStatus('טוען...', 'bg-amber-100 text-amber-800');
         try {
@@ -972,17 +998,17 @@
         const openS = (state.lists.shopping || []).filter(i => !i.checked).length;
         document.getElementById('home-open-tasks').textContent = `${openP} ציוד • ${openS} קניות`;
 
-        const dayActs = getDayActivities(state.selectedDay);
-        document.getElementById('home-agenda-subtitle').textContent = `יום ${state.selectedDay} • ${formatDateUniform(getDateForDay(state.selectedDay))}`;
-        const nextUp = document.getElementById('next-up-container');
-        const listEl = document.getElementById('upcoming-agenda-list');
-        if (!dayActs.length) {
-            nextUp.innerHTML = `<div class="dark-subcard p-3 text-center text-xs text-slate-500">אין פעילויות מתוכננות ליום זה</div>`;
-            listEl.innerHTML = ''; return;
-        }
-        const first = dayActs[0];
-        nextUp.innerHTML = `<div class="next-up-card rounded-2xl p-3.5 space-y-1.5">
-            <div class="flex items-center justify-between"><span class="text-[10px] font-bold text-turquoise-deep bg-turquoise-light px-2 py-0.5 rounded-full">הפעילות הבאה</span><span class="text-xs font-extrabold text-slate-900" dir="ltr">${first.startTime || '--:--'}</span></div>
+        const now = new Date();
+        const datedActs = state.activities.map(a => {
+            const d = getDateForDay(a.day);
+            const [hh, mm] = (a.startTime || '00:00').split(':').map(Number);
+            d.setHours(hh || 0, mm || 0, 0, 0);
+            return { ...a, _dt: d };
+        }).sort((a, b) => a._dt - b._dt);
+        const nextAct = datedActs.find(a => a._dt >= now) || datedActs[0];
+        const targetDay = nextAct ? nextAct.day : 1;
+        const dayActs = getDayActivities(targetDay);
+        document.getElementById('home-agenda-subtitle').textContent = `יום ${targetDay} • ${formatDateUniform(getDateForDay(targetDay))}`;
             <div class="text-sm font-extrabold text-slate-900">${first.title}</div>
             ${first.duration ? `<div class="text-[11px] text-slate-600">משך: ${first.duration}</div>` : ''}
         </div>`;
@@ -1114,7 +1140,9 @@
     }
 
     function renderTravel() {
-        document.getElementById('flights-list').innerHTML = state.flights.length ? state.flights.map(f => `
+        document.getElementById('flights-list').innerHTML = state.flights.length ? state.flights.map(f => {
+            const inSchedule = state.activities.some(a => a.flightId === f.id);
+            return `
             <div class="dark-card p-4 space-y-2">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-turquoise-deep">${f.airline} • <span dir="ltr">${f.flightNumber}</span></span>
@@ -1129,11 +1157,15 @@
                     <div class="text-base font-extrabold text-slate-900">${f.to}</div>
                 </div>
                 <div class="text-xs text-slate-600 flex flex-wrap gap-2 justify-between border-t border-slate-100 pt-2">
-                    <span dir="ltr">${f.date || ''} • ${f.time || ''}${f.landing ? ' → ' + f.landing : ''}</span>
+                    <span dir="ltr">${formatIsoDateUniform(f.date)} • ${f.time || ''}${f.landing ? ' → ' + f.landing : ''}</span>
                     ${f.pnr ? `<span class="font-mono font-bold text-turquoise-darker" dir="ltr">PNR: ${f.pnr}</span>` : ''}
                 </div>
                 ${(f.terminal || f.seats) ? `<div class="text-[11px] text-slate-500">${f.terminal ? `טרמינל: ${f.terminal} ` : ''}${f.seats ? `• מושבים: ${f.seats}` : ''}</div>` : ''}
-            </div>`).join('') : `<div class="dark-card p-4 text-center text-xs text-slate-500">לא נוספו טיסות</div>`;
+                <div class="pt-1">
+                    ${inSchedule ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">✓ כבר בלו״ז</span>` : `<button type="button" onclick="addFlightToSchedule('${f.id}')" class="edit-only text-xs font-bold bg-turquoise-light text-turquoise-darker px-3 py-1.5 rounded-xl min-h-[36px]">הוסף טיסה ללו״ז</button>`}
+                </div>
+            </div>`;
+        }).join('') : `<div class="dark-card p-4 text-center text-xs text-slate-500">לא נוספו טיסות</div>`;
 
         document.getElementById('hotels-list').innerHTML = state.hotels.length ? state.hotels.map(h => {
             const inSchedule = state.activities.some(a => a.hotelId === h.id);
@@ -1146,11 +1178,11 @@
                     </div>
                 </div>
                 ${h.address ? `<div class="text-xs text-slate-600">${h.address}</div>` : ''}
-                <div class="text-xs font-bold text-turquoise-deep" dir="ltr">${h.checkIn || ''} → ${h.checkOut || ''}</div>
+                <div class="text-xs font-bold text-turquoise-deep" dir="ltr">${formatIsoDateUniform(h.checkIn)} → ${formatIsoDateUniform(h.checkOut)}</div>
                 <div class="flex flex-wrap gap-2 text-[11px] text-slate-500">
                     ${h.phone ? `<a href="tel:${h.phone}" class="text-turquoise-darker underline" dir="ltr">${h.phone}</a>` : ''}
                     ${h.confirm ? `<span dir="ltr">אישור: ${h.confirm}</span>` : ''}
-                    ${h.cancelDate ? `<span class="text-amber-700 font-bold" dir="ltr">ביטול חינם עד: ${h.cancelDate}</span>` : ''}
+                    ${h.cancelDate ? `<span class="text-amber-700 font-bold" dir="ltr">ביטול חינם עד: ${formatIsoDateUniform(h.cancelDate)}</span>` : ''}
                 </div>
                 <div class="pt-1">
                     ${inSchedule ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">✓ כבר בלו״ז</span>` : `<button type="button" onclick="addHotelToSchedule('${h.id}')" class="edit-only text-xs font-bold bg-turquoise-light text-turquoise-darker px-3 py-1.5 rounded-xl min-h-[36px]">הוסף צ׳ק־אין/אאוט ללו״ז</button>`}
@@ -1187,7 +1219,7 @@
             <div class="dark-card p-3.5 flex items-center justify-between gap-2">
                 <div class="min-w-0">
                     <div class="text-sm font-bold text-slate-900">${e.title}</div>
-                    <div class="text-[11px] text-slate-500">${e.category || 'אחר'} • <span class="font-bold">${e.status || 'שולם'}</span> ${e.date ? `• <span dir="ltr">${e.date}</span>` : ''}</div>
+                    <div class="text-[11px] text-slate-500">${e.category || 'אחר'} • <span class="font-bold">${e.status || 'שולם'}</span> ${e.date ? `• <span dir="ltr">${formatIsoDateUniform(e.date)}</span>` : ''}</div>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
                     <div class="text-left">
@@ -1225,6 +1257,7 @@
                         </label>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <button type="button" aria-label="החלף בין מזוודה לתיק גב" onclick="togglePackingBag('${i.id}')" class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${bag === 'תיק גב' ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-sky-100 text-sky-800 border-sky-300'}">${bag}</button>
+                            <button type="button" aria-label="ערוך פריט" onclick="editPacking('${i.id}')" class="edit-only text-slate-500 hover:text-turquoise-deep p-1">✎</button>
                             <button type="button" aria-label="מחק" onclick="deletePacking('${i.id}')" class="edit-only text-slate-400 hover:text-rose-600 p-1">✕</button>
                         </div>
                     </div>`;
@@ -1236,11 +1269,14 @@
         document.getElementById('shopping-summary-text').textContent = `${sDone}/${state.lists.shopping.length} פריטים נקנו`;
         document.getElementById('shopping-items-container').innerHTML = state.lists.shopping.map(i => `
             <div class="dark-subcard px-3 py-2 flex items-center justify-between text-xs">
-                <label class="flex items-center gap-2">
+                <label class="flex items-center gap-2 min-w-0">
                     <input type="checkbox" ${i.checked ? 'checked' : ''} onchange="toggleShopping('${i.id}')">
                     <span class="${i.checked ? 'line-through text-slate-400' : 'text-slate-900'}">${i.text}</span>
                 </label>
-                <button type="button" aria-label="מחק" onclick="deleteShopping('${i.id}')" class="edit-only text-slate-400 hover:text-rose-600 p-1">✕</button>
+                <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" aria-label="ערוך פריט" onclick="editShopping('${i.id}')" class="edit-only text-slate-500 hover:text-turquoise-deep p-1">✎</button>
+                    <button type="button" aria-label="מחק" onclick="deleteShopping('${i.id}')" class="edit-only text-slate-400 hover:text-rose-600 p-1">✕</button>
+                </div>
             </div>`).join('') || '<div class="text-xs text-slate-400 text-center">אין פריטי קניות עדיין</div>';
     }
 
@@ -1369,17 +1405,25 @@
         if (h.checkOut) state.activities.push({ id: `a_co_${Date.now()+1}`, hotelId: h.id, day: dayDiff(h.checkOut), startTime: '10:00', title: `צ׳ק־אאוט — ${h.name}`, duration: '30 דקות', location: h.address || '', notes: h.confirm ? `אישור: ${h.confirm}` : '', cost: 0, currency: 'ILS' });
         saveState(); renderAll(); showToast('המלון נוסף ללו״ז היומי!');
     };
-    window.openEditExpense = (id) => {
-        const e = state.expenses.find(x => x.id === id); if (!e) return;
-        document.getElementById('exp-id').value = e.id;
-        document.getElementById('exp-title').value = e.title || '';
-        document.getElementById('exp-amount').value = e.amount || '';
-        document.getElementById('exp-currency').value = e.currency || 'ILS';
-        document.getElementById('exp-category').value = e.category || 'אחר';
-        document.getElementById('exp-status').value = e.status || 'שולם';
-        document.getElementById('exp-date').value = e.date || '';
-        document.getElementById('expense-modal-title').textContent = 'עריכת הוצאה';
-        showModal('expense-modal');
+    window.addFlightToSchedule = (id) => {
+        const f = state.flights.find(x => x.id === id); if (!f) return;
+        const startD = new Date(state.trip.startDate + 'T00:00:00');
+        const day = f.date ? Math.max(1, Math.min(state.trip.days, Math.round((new Date(f.date + 'T00:00:00') - startD) / 86400000) + 1)) : state.selectedDay;
+        const notes = [f.pnr ? `PNR: ${f.pnr}` : '', f.terminal ? `טרמינל: ${f.terminal}` : '', f.seats ? `מושבים: ${f.seats}` : '', f.landing ? `נחיתה: ${f.landing}` : ''].filter(Boolean).join(' • ');
+        state.activities.push({ id: `a_fl_${Date.now()}`, flightId: f.id, day, startTime: f.time || '12:00', title: `טיסה ${f.flightNumber || ''} — ${f.from} → ${f.to}`, duration: '3 שעות', location: f.from || '', notes, cost: 0, currency: 'ILS' });
+        saveState(); renderAll(); showToast('הטיסה נוספה ללו״ז היומי!');
+    };
+    window.editPacking = (id) => {
+        const i = state.lists.packing.find(x => x.id == id); if (!i) return;
+        const next = window.prompt('עריכת שם פריט ציוד:', i.text);
+        if (next === null) return;
+        if (next.trim()) { i.text = next; saveState(); renderLists(); }
+    };
+    window.editShopping = (id) => {
+        const i = state.lists.shopping.find(x => x.id == id); if (!i) return;
+        const next = window.prompt('עריכת שם פריט קניות:', i.text);
+        if (next === null) return;
+        if (next.trim()) { i.text = next; saveState(); renderLists(); }
     };
     window.deleteExpense = (id) => {
         const backup = [...state.expenses];
@@ -1437,15 +1481,20 @@
             ghConfig = { owner, repo, branch: document.getElementById('gh-branch').value.trim() || 'main', path: document.getElementById('gh-path').value.trim() || 'trip-data.json', token, autoSync: document.getElementById('gh-autosync').checked };
             saveGhConfig(); setSyncStatus('מחובר', 'bg-emerald-100 text-emerald-800'); hideModal('settings-modal'); showToast('הגדרות GitHub נשמרו!');
         });
-        document.getElementById('gh-test-btn').addEventListener('click', async () => {
-            const o = document.getElementById('gh-owner').value.trim() || ghConfig.owner;
-            const r = document.getElementById('gh-repo').value.trim() || ghConfig.repo;
-            const t = document.getElementById('gh-token').value.trim() || ghConfig.token;
-            if (!o || !r || !t) return showToast('נא למלא פרטי חיבור קודם');
-            try {
-                const res = await fetch(`https://api.github.com/repos/${o}/${r}`, { headers: { 'Authorization': `token ${t}` } });
-                showToast(res.ok ? 'החיבור ל-GitHub תקין!' : `שגיאת חיבור: HTTP ${res.status}`);
-            } catch { showToast('אין חיבור לרשת'); }
+        ['gh-owner', 'gh-repo', 'gh-branch', 'gh-path', 'gh-token', 'gh-autosync'].forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', () => {
+                ghConfig = {
+                    owner: document.getElementById('gh-owner').value.trim(),
+                    repo: document.getElementById('gh-repo').value.trim(),
+                    branch: document.getElementById('gh-branch').value.trim() || 'main',
+                    path: document.getElementById('gh-path').value.trim() || 'trip-data.json',
+                    token: document.getElementById('gh-token').value.trim(),
+                    autoSync: document.getElementById('gh-autosync').checked
+                };
+                saveGhConfig();
+            });
         });
         document.getElementById('gh-disconnect-btn').addEventListener('click', () => {
             ghConfig = { owner: '', repo: '', branch: 'main', path: 'trip-data.json', token: '', autoSync: false };
@@ -1608,9 +1657,9 @@
         });
         document.getElementById('packing-add-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            const rawText = document.getElementById('packing-item-input').value.trim();
+            const rawText = document.getElementById('packing-item-input').value;
             const qty = document.getElementById('packing-qty-input').value;
-            if (!rawText) return;
+            if (!rawText.trim()) return;
             state.lists.packing.push({ id: Date.now() + Math.random(), member: document.getElementById('packing-member-select').value, bag: document.getElementById('packing-bag-select').value, qty: qty ? parseInt(qty, 10) : null, text: qty ? `${qty} ${rawText}` : rawText, checked: false });
             document.getElementById('packing-item-input').value = ''; document.getElementById('packing-qty-input').value = '';
             saveState(); renderLists();
@@ -1618,9 +1667,9 @@
         document.getElementById('clear-checked-packing-btn').addEventListener('click', () => { state.lists.packing = state.lists.packing.filter(i => !i.checked); saveState(); renderLists(); showToast('הפריטים שנארזו נוקו'); });
         document.getElementById('shopping-add-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            const rawText = document.getElementById('shopping-item-input').value.trim();
+            const rawText = document.getElementById('shopping-item-input').value;
             const qty = document.getElementById('shopping-qty-input').value;
-            if (!rawText) return;
+            if (!rawText.trim()) return;
             state.lists.shopping.push({ id: Date.now() + Math.random(), qty: qty ? parseInt(qty, 10) : null, text: qty ? `${qty} ${rawText}` : rawText, checked: false });
             document.getElementById('shopping-item-input').value = ''; document.getElementById('shopping-qty-input').value = '';
             saveState(); renderLists();
