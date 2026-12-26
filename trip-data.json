@@ -535,6 +535,20 @@
     ],
     "activities": [
       {
+        "id": "act_1798290082589",
+        "day": 1,
+        "order": 0,
+        "startTime": "15:30",
+        "title": "יציאה לשדה",
+        "duration": "3 שעות",
+        "travelTime": "30 דקות",
+        "address": "",
+        "coords": "",
+        "cost": 0,
+        "currency": "ILS",
+        "notes": ""
+      },
+      {
         "id": "act_1798290121091",
         "day": 6,
         "order": 0,
