@@ -736,7 +736,7 @@
     const utf8ToBase64 = (str) => btoa(unescape(encodeURIComponent(str)));
     const base64ToUtf8 = (b64) => decodeURIComponent(escape(atob(b64.replace(/\s/g, ''))));
 
-    async function pushToGitHub(silent = false) {
+    async function pushToGitHub(silent = false, retryCount = 0) {
         const statusEl = document.getElementById('gh-status-msg');
         if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
             if (!silent) showToast('נא למלא Owner, Repository ו-Token');
@@ -745,9 +745,12 @@
         const url = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/${ghConfig.path}`;
         const headers = { Authorization: `token ${ghConfig.token}`, Accept: 'application/vnd.github.v3+json' };
         try {
-            if (statusEl) statusEl.textContent = 'שומר ל-GitHub...';
+            if (statusEl) statusEl.textContent = retryCount > 0 ? 'מתאם גרסה מול GitHub...' : 'שומר ל-GitHub...';
             let sha = undefined;
-            const getRes = await fetch(`${url}?ref=${encodeURIComponent(ghConfig.branch || 'main')}`, { headers });
+            const getRes = await fetch(`${url}?ref=${encodeURIComponent(ghConfig.branch || 'main')}&_=${Date.now()}`, {
+                headers,
+                cache: 'no-store'
+            });
             if (getRes.ok) {
                 const fileMeta = await getRes.json();
                 sha = fileMeta.sha;
@@ -758,7 +761,16 @@
                 branch: ghConfig.branch || 'main'
             };
             if (sha) body.sha = sha;
-            const putRes = await fetch(url, { method: 'PUT', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+            const putRes = await fetch(url, {
+                method: 'PUT',
+                headers: { ...headers, 'Content-Type': 'application/json' },
+                body: JSON.stringify(body),
+                cache: 'no-store'
+            });
+            if (putRes.status === 409 && retryCount < 2) {
+                await new Promise(r => setTimeout(r, 400));
+                return pushToGitHub(silent, retryCount + 1);
+            }
             if (!putRes.ok) throw new Error(`HTTP ${putRes.status}`);
             if (statusEl) statusEl.textContent = `גובה בהצלחה ב-${new Date().toLocaleTimeString('he-IL')}`;
             if (!silent) showToast('הנתונים גובו בהצלחה ל-GitHub!');
@@ -774,10 +786,13 @@
             showToast('נא למלא Owner, Repository ו-Token');
             return;
         }
-        const url = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/${ghConfig.path}?ref=${encodeURIComponent(ghConfig.branch || 'main')}`;
+        const url = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/${ghConfig.path}?ref=${encodeURIComponent(ghConfig.branch || 'main')}&_=${Date.now()}`;
         try {
             if (statusEl) statusEl.textContent = 'טוען מ-GitHub...';
-            const res = await fetch(url, { headers: { Authorization: `token ${ghConfig.token}`, Accept: 'application/vnd.github.v3+json' } });
+            const res = await fetch(url, {
+                headers: { Authorization: `token ${ghConfig.token}`, Accept: 'application/vnd.github.v3+json' },
+                cache: 'no-store'
+            });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const data = await res.json();
             const parsed = JSON.parse(base64ToUtf8(data.content));
