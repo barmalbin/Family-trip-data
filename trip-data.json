@@ -1,35 +1,338 @@
 {
   "trip": {
-    "title": "הטיול שלי",
-    "startDate": "",
-    "days": 7
+    "title": "מארבי ושלום בפולין וסלובקיה",
+    "startDate": "2027-08-10",
+    "days": 14
   },
-  "budget": 0,
+  "budget": 40000,
   "rates": {
-    "EUR": 4,
-    "USD": 3.7,
-    "PLN": 0.92
+    "EUR": 3.5,
+    "USD": 3.3,
+    "PLN": 0.8
   },
-  "selectedDay": 1,
+  "selectedDay": 6,
   "selectedExpenseCategory": "הכל",
-  "activities": [],
+  "activities": [
+    {
+      "id": "act_1798290082589",
+      "day": 1,
+      "order": 0,
+      "startTime": "15:30",
+      "title": "יציאה לשדה",
+      "duration": "3 שעות",
+      "travelTime": "30 דקות",
+      "address": "",
+      "coords": "",
+      "cost": 0,
+      "currency": "ILS",
+      "notes": ""
+    },
+    {
+      "id": "act_1798290086135",
+      "day": 1,
+      "order": 1,
+      "startTime": "19:00",
+      "title": "טיסה לקרקוב",
+      "duration": "",
+      "travelTime": "3 שעות ו-45 דק",
+      "address": "",
+      "coords": "",
+      "cost": 0,
+      "currency": "ILS",
+      "notes": ""
+    },
+    {
+      "id": "act_1798290091563",
+      "day": 1,
+      "order": 2,
+      "startTime": "21:35",
+      "title": "התאקלמות ושינה במלון HAMPTON",
+      "duration": "",
+      "travelTime": "",
+      "address": "",
+      "coords": "",
+      "cost": 30,
+      "currency": "PLN",
+      "notes": "15 זלוטי לאדם מגיל 18 לנסיעה מהשדה למלון."
+    },
+    {
+      "id": "act_1798290103161",
+      "day": 2,
+      "order": 0,
+      "startTime": "10:00",
+      "title": "יציאה לזאקופנה",
+      "duration": "",
+      "travelTime": "1 שעה 32 דקות",
+      "address": "",
+      "coords": "",
+      "cost": 0,
+      "currency": "ILS",
+      "notes": ""
+    },
+    {
+      "id": "act_1798290110826",
+      "day": 2,
+      "order": 1,
+      "startTime": "15:00",
+      "title": "הגעה למלון והתאקלמות",
+      "duration": "שעה",
+      "travelTime": "",
+      "address": "",
+      "coords": "",
+      "cost": 0,
+      "currency": "ILS",
+      "notes": "צ' אין מהשעה 16:00-21:00"
+    },
+    {
+      "id": "act_1798290121091",
+      "day": 6,
+      "order": 0,
+      "startTime": "12:00",
+      "title": "יציאה לסלובקיה",
+      "duration": "3 שעות",
+      "travelTime": "",
+      "address": "",
+      "coords": "",
+      "cost": 0,
+      "currency": "ILS",
+      "notes": "תשלום אגרה על נסיעה בין מדינות"
+    }
+  ],
   "attractions": [],
-  "flights": [],
-  "hotels": [],
-  "expenses": [],
+  "flights": [
+    {
+      "id": "fl_1798289461392",
+      "airline": "אל על",
+      "flightNumber": "LY5419",
+      "from": "תל אביב",
+      "to": "קרקוב (נחיתה 21:45 שעון קרקוב)",
+      "date": "2027-08-10",
+      "time": "19:00",
+      "pnr": "PNR: 9EG5BY, ZDBB7P • מושבים: 22A 22B 22C 21B 21C"
+    },
+    {
+      "id": "fl_1798289476116",
+      "airline": "אל על",
+      "flightNumber": "LY5420",
+      "from": "קרקוב",
+      "to": "תל אביב (נחיתה 15:00)",
+      "date": "2027-08-23",
+      "time": "10:35",
+      "pnr": "PNR: 9EG5BY, ZDBB7P • מושבים: 29A 29B 29C 28B 28C • המראה 10:35 שעון קרקוב"
+    }
+  ],
+  "hotels": [
+    {
+      "id": "ht_1798289491529",
+      "name": "Hampton by Hilton Krakow Airport",
+      "address": "קרקוב • טלפון: +48 539 605 073 • אישור: 86000986 • סך 996.17 PLN • ביטול חינם עד 5.8.2027 ב־23:59",
+      "checkIn": "2027-08-10",
+      "checkOut": "2027-08-11"
+    },
+    {
+      "id": "ht_1798289501244",
+      "name": "APARTHOTEL ROYAL RESORT SPA ZAKOPANE",
+      "address": "זקופנה • Grzechowiak Górskie Apartamenty • הזמנה: 40657 • טלפון: +48 500 507 492 • סך 4,846 PLN • מקדמה 1,456 PLN שולמה, יתרה 3,390 PLN עד 28.7.2027, פיקדון נזק מוחזר 500 PLN בהגעה • ביטול עם החזר עד 28.7.2027",
+      "checkIn": "2027-08-11",
+      "checkOut": "2027-08-15"
+    },
+    {
+      "id": "ht_1798289505692",
+      "name": "Beňovský Apartments",
+      "address": "פופרד • אישור: 2000887 • סך 957 EUR • שתי דירות בלי אוכל • צ'ק־אין אונליין חובה, אין קבלה במקום • ביטול חינם עד 9.8.2027",
+      "checkIn": "2027-08-15",
+      "checkOut": "2027-08-18"
+    },
+    {
+      "id": "ht_1798289513001",
+      "name": "Demänová Rezort",
+      "address": "דמנובה • הזמנה: 85404 • סך 2,853.20 EUR • מקדמה 1,406 EUR שולמה • שתי דירות עם ארוחת בוקר",
+      "checkIn": "2027-08-18",
+      "checkOut": "2027-08-22"
+    },
+    {
+      "id": "ht_1798289523531",
+      "name": "Hampton by Hilton Krakow Airport",
+      "address": "קרקוב • טלפון: +48 539 605 073 • אישור: 87838394 • סך 912.38 PLN • ביטול חינם עד 17.8.2027 ב־23:59",
+      "checkIn": "2027-08-22",
+      "checkOut": "2027-08-23"
+    }
+  ],
+  "expenses": [
+    {
+      "id": "exp_1798289541985",
+      "title": "טיסות",
+      "amount": 6000,
+      "currency": "ILS",
+      "category": "טיסות",
+      "date": "2026-11-26"
+    },
+    {
+      "id": "exp_1798289548958",
+      "title": "נסיעה מהשדה למלון",
+      "amount": 30,
+      "currency": "PLN",
+      "category": "תחבורה",
+      "date": "2027-08-10"
+    },
+    {
+      "id": "exp_1798289556618",
+      "title": "לינה קרקוב – Hampton by Hilton Krakow Airport (10–11.8.2027) • אישור 86000986 • ביטול חינם עד 5.8.2027 ב־23:59",
+      "amount": 996.17,
+      "currency": "PLN",
+      "category": "לינה",
+      "date": "2027-08-10"
+    },
+    {
+      "id": "exp_1798289561003",
+      "title": "לינה קרקוב – Hampton by Hilton Krakow Airport (22–23.8.2027) • אישור 87838394 • ביטול חינם עד 17.8.2027 ב־23:59",
+      "amount": 912.38,
+      "currency": "PLN",
+      "category": "לינה",
+      "date": "2027-08-22"
+    },
+    {
+      "id": "exp_1798289565107",
+      "title": "לינה זקופנה – Grzechowiak Górskie Apartamenty (הזמנה 40657, 11–15.8.2027) • מקדמה 1,456 PLN שולמה, יתרה 3,390 PLN עד 28.7.2027, פיקדון נזק מוחזר 500 PLN בהגעה • ביטול עם החזר עד 28.7.2027",
+      "amount": 4846,
+      "currency": "PLN",
+      "category": "לינה",
+      "date": "2027-08-11"
+    },
+    {
+      "id": "exp_1798289568999",
+      "title": "לינה פופרד – Beňovský Apartments (אישור 2000887, 15–18.8.2027) • שתי דירות בלי אוכל • צ'ק־אין אונליין חובה, אין קבלה במקום • ביטול חינם עד 9.8.2027",
+      "amount": 957,
+      "currency": "EUR",
+      "category": "לינה",
+      "date": "2027-08-15"
+    },
+    {
+      "id": "exp_1798289573006",
+      "title": "לינה דמנובה – Demänová Rezort (הזמנה 85404, 18–22.8.2027) • מקדמה 1,406 EUR שולמה • שתי דירות עם ארוחת בוקר",
+      "amount": 2853.2,
+      "currency": "EUR",
+      "category": "לינה",
+      "date": "2027-08-18"
+    }
+  ],
   "lists": {
     "members": [
-      "כללי"
+      "כללי",
+      "איתן",
+      "בר",
+      "בן",
+      "ליה",
+      "רומי"
     ],
     "packing": [
       {
-        "id": 1798288649624.5989,
-        "member": "כללי",
+        "id": 1798290176461.8926,
+        "member": "רומי",
+        "bag": "תיק גב",
+        "text": "מוצציםושמיכי",
+        "checked": false
+      },
+      {
+        "id": 1798290178700.2668,
+        "member": "רומי",
         "bag": "מזוודה",
-        "text": "כובע",
+        "text": "2חבילות טיטולים(או לקנות שם)",
+        "checked": false
+      },
+      {
+        "id": 1798290180402.0854,
+        "member": "רומי",
+        "bag": "מזוודה",
+        "text": "4מגבונים(או לקנות שם)",
+        "checked": false
+      },
+      {
+        "id": 1798290182414.091,
+        "member": "רומי",
+        "bag": "תיק גב",
+        "text": "חבילתמגבונים",
+        "checked": false
+      },
+      {
+        "id": 1798290184149.934,
+        "member": "רומי",
+        "bag": "תיק גב",
+        "text": "6טיטולים",
         "checked": false
       }
     ],
-    "shopping": []
+    "shopping": [
+      {
+        "id": 1798290194059.999,
+        "text": "שמןזית",
+        "checked": false
+      },
+      {
+        "id": 1798290195413.141,
+        "text": "חלב",
+        "checked": false
+      },
+      {
+        "id": 1798290196960.045,
+        "text": "חלבשיבולת",
+        "checked": false
+      },
+      {
+        "id": 1798290198518.158,
+        "text": "קורנפלקסצהוב",
+        "checked": false
+      },
+      {
+        "id": 1798290199938.1223,
+        "text": "קורנפלסשוקולד",
+        "checked": false
+      },
+      {
+        "id": 1798290201600.455,
+        "text": "לחם/פיתות/לחמניות",
+        "checked": false
+      },
+      {
+        "id": 1798290203302.1516,
+        "text": "ממרחים-חומוס/חמאת בוטנים",
+        "checked": false
+      },
+      {
+        "id": 1798290204850.1418,
+        "text": "גבינהצהובה",
+        "checked": false
+      },
+      {
+        "id": 1798290206457.4185,
+        "text": "קטשופ/רסקעגבניות",
+        "checked": false
+      },
+      {
+        "id": 1798290207774.9917,
+        "text": "סוכר",
+        "checked": false
+      },
+      {
+        "id": 1798290209230.5234,
+        "text": "תה",
+        "checked": false
+      },
+      {
+        "id": 1798290210808.8442,
+        "text": "עוגיות/חטיפים",
+        "checked": false
+      },
+      {
+        "id": 1798290212649.206,
+        "text": "ג'לכביסה + מרכך כביסה",
+        "checked": false
+      },
+      {
+        "id": 1798290214278.6736,
+        "text": "חדפ-צלחות סכום",
+        "checked": false
+      }
+    ]
   }
 }
