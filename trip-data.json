@@ -577,19 +577,6 @@
         "notes": "תשלום אגרה על נסיעה בין מדינות"
       },
       {
-        "id": "act_h_in_1798297549293",
-        "day": 1,
-        "order": 3,
-        "startTime": "15:00",
-        "title": "צ׳ק־אין — Hampton by Hilton Krakow Airport",
-        "duration": "30 דק׳",
-        "address": "קרקוב • טלפון: +48 539 605 073 • אישור: 86000986 • סך 996.17 PLN • ביטול חינם עד 5.8.2027 ב־23:59",
-        "coords": "",
-        "cost": 30,
-        "currency": "PLN",
-        "notes": "מוניות 15 זלוטי למבוגר\nסהכ 30"
-      },
-      {
         "id": "act_h_out_1798297551257",
         "linkedHotelId": "ht_1798289505692",
         "day": 9,
