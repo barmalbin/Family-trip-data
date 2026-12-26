@@ -749,10 +749,14 @@
       "airline": "אל על",
       "flightNumber": "LY5419",
       "from": "תל אביב",
-      "to": "קרקוב (נחיתה 21:45 שעון קרקוב)",
+      "to": "קרקוב",
       "date": "2027-08-10",
+      "terminal": "",
       "time": "19:00",
-      "pnr": "PNR: 9EG5BY, ZDBB7P • מושבים: 22A 22B 22C 21B 21C"
+      "landTime": "21:45",
+      "pnr": "9EG5BY,  ZDBB7P",
+      "seats": "22A  22B  22C  21B  21C",
+      "baggage": ""
     },
     {
       "id": "fl_1798289476116",
