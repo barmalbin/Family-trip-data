@@ -391,7 +391,7 @@
                             <button type="button" id="add-family-member-btn" class="px-2.5 py-2 rounded-xl bg-turquoise-light text-turquoise-darker text-xs font-bold shrink-0 min-h-[40px]">+ אדם</button>
                         </div>
                         <div class="flex gap-2">
-                            <input type="text" id="packing-item-input" placeholder="הוסף פריט ציוד..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="flex-1 bg-darkcard-elevated border border-slate-200 text-xs rounded-xl px-3 py-2">
+                            <input type="text" id="packing-name-raw" placeholder="הוסף פריט ציוד..." class="flex-1 bg-darkcard-elevated border border-slate-200 text-xs rounded-xl px-3 py-2">
                             <input type="number" id="packing-qty-input" min="1" placeholder="כמות" class="w-16 bg-darkcard-elevated border border-slate-200 text-xs rounded-xl px-2 py-2">
                             <button type="submit" class="px-3.5 py-2 rounded-xl bg-turquoise-deep text-white text-xs font-bold shrink-0 min-h-[44px]">הוסף</button>
                         </div>
@@ -414,7 +414,7 @@
                 </button>
                 <div id="shopping-card-body" class="px-4 pb-4 pt-2 border-t border-slate-200 space-y-3">
                     <form id="shopping-add-form" class="edit-only flex gap-2">
-                        <input type="text" id="shopping-item-input" placeholder="הוסף פריט לקנייה..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="flex-1 bg-darkcard-elevated border border-slate-200 text-xs rounded-xl px-3 py-2">
+                        <input type="text" id="shopping-name-raw" placeholder="הוסף פריט לקנייה..." class="flex-1 bg-darkcard-elevated border border-slate-200 text-xs rounded-xl px-3 py-2">
                         <input type="number" id="shopping-qty-input" min="1" placeholder="כמות" class="w-16 bg-darkcard-elevated border border-slate-200 text-xs rounded-xl px-2 py-2">
                         <button type="submit" class="px-3.5 py-2 rounded-xl bg-turquoise-deep text-white text-xs font-bold shrink-0 min-h-[44px]">הוסף</button>
                     </form>
@@ -1360,9 +1360,16 @@
     window.editPacking = (id) => {
         const i = state.lists.packing.find(x => x.id == id); if (!i) return;
         const next = window.prompt('עריכת שם פריט ציוד:', i.text);
-        if (next === null) return;
-        const cleaned = normalizeItemName(next);
-        if (cleaned) { i.text = cleaned; saveState(); renderLists(); }
+        if (next === null || next === '') return;
+        i.text = next;
+        saveState(); renderLists();
+    };
+    window.editShopping = (id) => {
+        const i = state.lists.shopping.find(x => x.id == id); if (!i) return;
+        const next = window.prompt('עריכת שם פריט קניות:', i.text);
+        if (next === null || next === '') return;
+        i.text = next;
+        saveState(); renderLists();
     };
     window.editShopping = (id) => {
         const i = state.lists.shopping.find(x => x.id == id); if (!i) return;
@@ -1633,11 +1640,37 @@
         });
         document.getElementById('packing-add-form').addEventListener('submit', (e) => {
             e.preventDefault();
-            const cleaned = normalizeItemName(document.getElementById('packing-item-input').value);
+            const inputEl = document.getElementById('packing-name-raw');
+            const rawText = inputEl.value;
             const qty = document.getElementById('packing-qty-input').value;
-            if (!cleaned) return;
-            state.lists.packing.push({ id: Date.now() + Math.random(), member: document.getElementById('packing-member-select').value, bag: document.getElementById('packing-bag-select').value, qty: qty ? parseInt(qty, 10) : null, text: qty ? `${qty} ${cleaned}` : cleaned, checked: false });
-            document.getElementById('packing-item-input').value = ''; document.getElementById('packing-qty-input').value = '';
+            if (!rawText) return;
+            state.lists.packing.push({
+                id: Date.now() + Math.random(),
+                member: document.getElementById('packing-member-select').value,
+                bag: document.getElementById('packing-bag-select').value,
+                qty: qty ? parseInt(qty, 10) : null,
+                text: qty ? `${qty} ${rawText}` : rawText,
+                checked: false
+            });
+            inputEl.value = '';
+            document.getElementById('packing-qty-input').value = '';
+            saveState(); renderLists();
+        });
+        document.getElementById('clear-checked-packing-btn').addEventListener('click', () => { state.lists.packing = state.lists.packing.filter(i => !i.checked); saveState(); renderLists(); showToast('הפריטים שנארזו נוקו'); });
+        document.getElementById('shopping-add-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inputEl = document.getElementById('shopping-name-raw');
+            const rawText = inputEl.value;
+            const qty = document.getElementById('shopping-qty-input').value;
+            if (!rawText) return;
+            state.lists.shopping.push({
+                id: Date.now() + Math.random(),
+                qty: qty ? parseInt(qty, 10) : null,
+                text: qty ? `${qty} ${rawText}` : rawText,
+                checked: false
+            });
+            inputEl.value = '';
+            document.getElementById('shopping-qty-input').value = '';
             saveState(); renderLists();
         });
         document.getElementById('clear-checked-packing-btn').addEventListener('click', () => { state.lists.packing = state.lists.packing.filter(i => !i.checked); saveState(); renderLists(); showToast('הפריטים שנארזו נוקו'); });
