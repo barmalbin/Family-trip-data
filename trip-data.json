@@ -21,7 +21,15 @@
     "members": [
       "כללי"
     ],
-    "packing": [],
+    "packing": [
+      {
+        "id": 1798288649624.5989,
+        "member": "כללי",
+        "bag": "מזוודה",
+        "text": "כובע",
+        "checked": false
+      }
+    ],
     "shopping": []
   }
 }
