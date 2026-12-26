@@ -826,8 +826,17 @@
       "id": "ht_1798289513001",
       "name": "Demänová Rezort",
       "address": "דמנובה • הזמנה: 85404 • סך 2,853.20 EUR • מקדמה 1,406 EUR שולמה • שתי דירות עם ארוחת בוקר",
+      "phone": "",
+      "confirm": "85404",
       "checkIn": "2027-08-18",
-      "checkOut": "2027-08-22"
+      "checkOut": "2027-08-22",
+      "checkInTime": "15:00",
+      "checkOutTime": "10:00",
+      "total": 2853.2,
+      "deposit": 1406,
+      "currency": "EUR",
+      "freeCancel": "",
+      "notes": "שתי  דירות  עם  ארוחת  בוקר"
     },
     {
       "id": "ht_1798289523531",
