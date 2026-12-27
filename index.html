@@ -8,7 +8,10 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="הטיול שלנו">
-    <meta name="theme-color" content="#E8DFD1">
+    <meta name="theme-color" content="#0097A7">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230097A7'/%3E%3Ccircle cx='380' cy='125' r='44' fill='%23E0F7FA' opacity='0.9'/%3E%3Cpath d='M52 400 L185 200 L290 340 L355 250 L460 400 Z' fill='%23FFFFFF' opacity='0.95'/%3E%3Cpath d='M185 200 L225 255 L195 275 L165 250 Z' fill='%23B2EBF2'/%3E%3Cpath d='M110 155 L265 110 L215 165 L235 195 L180 175 L130 200 L150 165 Z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230097A7'/%3E%3Ccircle cx='134' cy='44' r='16' fill='%23E0F7FA' opacity='0.9'/%3E%3Cpath d='M18 142 L65 70 L102 120 L125 88 L162 142 Z' fill='%23FFFFFF' opacity='0.95'/%3E%3Cpath d='M38 54 L94 38 L76 58 L83 69 L63 62 L46 71 L53 58 Z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D7%94%D7%98%D7%99%D7%95%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95%22%2C%22short_name%22%3A%22%D7%94%D7%98%D7%99%D7%95%D7%9C%20%D7%A9%D7%9C%D7%A0%D7%95%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F3ECE0%22%2C%22theme_color%22%3A%22%230097A7%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520192%2520192'%253E%253Crect%2520width%3D'192'%2520height%3D'192'%2520rx%3D'42'%2520fill%3D'%25230097A7'%2F%253E%253Ccircle%2520cx%3D'142'%2520cy%3D'46'%2520r%3D'17'%2520fill%3D'%2523E0F7FA'%2F%253E%253Cpath%2520d%3D'M18%2520152%2520L70%252075%2520L109%2520128%2520L133%252094%2520L174%2520152%2520Z'%2520fill%3D'%2523FFFFFF'%2F%253E%253Cpath%2520d%3D'M40%252058%2520L100%252041%2520L80%252062%2520L88%252074%2520L67%252066%2520L48%252076%2520L56%252062%2520Z'%2520fill%3D'%2523FFFFFF'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%2C%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520512%2520512'%253E%253Crect%2520width%3D'512'%2520height%3D'512'%2520rx%3D'112'%2520fill%3D'%25230097A7'%2F%253E%253Ccircle%2520cx%3D'380'%2520cy%3D'125'%2520r%3D'44'%2520fill%3D'%2523E0F7FA'%2F%253E%253Cpath%2520d%3D'M52%2520400%2520L185%2520200%2520L290%2520340%2520L355%2520250%2520L460%2520400%2520Z'%2520fill%3D'%2523FFFFFF'%2F%253E%253Cpath%2520d%3D'M110%2520155%2520L265%2520110%2520L215%2520165%2520L235%2520195%2520L180%2520175%2520L130%2520200%2520L150%2520165%2520Z'%2520fill%3D'%2523FFFFFF'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,7 +89,46 @@
         .nav-btn:active { transform: scale(0.92); }
         .nav-btn.active { color: #0097A7; }
         .nav-btn.active .nav-icon-wrap { background-color: rgba(0, 151, 167, 0.12); }
-        .modal-backdrop { background: rgba(18, 24, 32, 0.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+        .modal-backdrop {
+            background: rgba(18, 24, 32, 0.55);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            padding: max(0.75rem, env(safe-area-inset-top)) 0.75rem max(0.75rem, env(safe-area-inset-bottom)) 0.75rem;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        .modal-backdrop > div {
+            max-height: 92dvh !important;
+            display: flex !important;
+            flex-direction: column !important;
+            overflow: hidden !important;
+            padding: 0 !important;
+            gap: 0 !important;
+            margin: auto;
+        }
+        .modal-backdrop > div > div:first-child {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: #FFFFFF;
+            padding: 1rem 1.25rem 0.75rem;
+            border-bottom: 1px solid #f1f5f9;
+            flex-shrink: 0;
+        }
+        .modal-backdrop > div > form {
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 1rem 1.25rem max(1rem, env(safe-area-inset-bottom));
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+        .modal-backdrop > div > form button[type="submit"] {
+            position: sticky;
+            bottom: 0;
+            z-index: 10;
+            margin-top: 0.75rem;
+            box-shadow: 0 -8px 16px -6px rgba(255, 255, 255, 0.95);
+        }
         .content-scroll::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { width: 0; height: 0; background: transparent; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .next-up-card {
@@ -1517,6 +1559,7 @@
     document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('toast-undo-btn').addEventListener('click', () => { if (undoStack) { undoStack(); undoStack = null; } document.getElementById('toast-bar').classList.add('hidden'); });
         document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => hideModal(b.dataset.closeModal)));
+        document.querySelectorAll('.modal-backdrop').forEach(m => m.addEventListener('click', (e) => { if (e.target === m) hideModal(m.id); }));
 
         const switchTab = (name) => {
             document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
