@@ -94,8 +94,6 @@
             border: 1.5px solid rgba(0, 151, 167, 0.55);
             box-shadow: 0 0 0 1px rgba(138, 118, 92, 0.12), 0 10px 25px -5px rgba(100, 84, 62, 0.14);
         }
-        .dragging { opacity: 0.5; transform: scale(0.98); border: 2px dashed #0097A7 !important; }
-        .drag-over { border-top: 3px solid #0097A7 !important; }
         input[type="date"], input[type="time"], select, input, textarea {
             min-width: 0;
             max-width: 100%;
@@ -130,12 +128,17 @@
             }
             .content-scroll { padding: 1.5rem 2rem calc(96px + env(safe-area-inset-bottom)); }
             nav.fixed { max-width: 1120px; border-radius: 0 0 1.5rem 1.5rem; }
-            #flights-list, #hotels-list, #attractions-list {
+            #flights-list, #hotels-list {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 1rem;
             }
-            #flights-list > *, #hotels-list > *, #attractions-list > * { margin-top: 0 !important; }
+            #flights-list > *, #hotels-list > * { margin-top: 0 !important; }
+            .attr-group-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1rem;
+            }
         }
         @media print {
             header, nav, .edit-only, #toast-bar { display: none !important; }
@@ -146,7 +149,7 @@
 </head>
 <body>
 <div class="app-shell">
-    <!-- כותרת עליונה (אטומה למניעת הסתרה במובייל) -->
+    <!-- כותרת עליונה -->
     <header class="safe-top px-4 pb-3 bg-[#F3ECE0] border-b border-turquoise-soft/80 sticky top-0 z-30">
         <div class="flex items-start justify-between gap-2">
             <div class="min-w-0 flex-1">
@@ -306,11 +309,23 @@
                         <option value="בוצע">בוצע</option>
                         <option value="נדחה">נדחה</option>
                     </select>
-                    <input id="attr-filter-area" type="text" placeholder="אזור / בסיס לינה..." class="w-full bg-darkcard-elevated border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-turquoise-deep">
+                    <select id="attr-filter-area" aria-label="סינון לפי אזור/בסיס לינה" class="w-full bg-darkcard-elevated border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-turquoise-deep">
+                        <option value="">כל האזורים</option>
+                        <option value="קרקוב">קרקוב</option>
+                        <option value="זקופנה">זקופנה</option>
+                        <option value="פופרד">פופרד</option>
+                        <option value="דמנובה">דמנובה</option>
+                    </select>
                 </div>
-                <button id="clear-attr-filters-btn" type="button" class="text-[11px] font-bold text-turquoise-deep hover:underline">נקה סינונים</button>
+                <div class="flex items-center justify-between gap-2 pt-1">
+                    <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                        <input id="attr-group-by-area" type="checkbox" checked class="rounded border-slate-300">
+                        <span>קבץ ומיין לפי אזור (סדר המסלול)</span>
+                    </label>
+                    <button id="clear-attr-filters-btn" type="button" class="text-[11px] font-bold text-turquoise-deep hover:underline">נקה סינונים</button>
+                </div>
             </div>
-            <div id="attractions-list" class="space-y-3"></div>
+            <div id="attractions-list" class="space-y-4"></div>
         </section>
 
         <!-- מסך 4: טיסות ומלונות -->
@@ -430,7 +445,7 @@
         </section>
     </main>
 
-    <!-- סרגל ניווט תחתון (אטום) -->
+    <!-- סרגל ניווט תחתון -->
     <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] bg-white border-t border-turquoise-soft/80 safe-bottom z-40 px-1 pt-1.5 shadow-[0_-6px_24px_rgba(0,105,120,0.08)]">
         <div class="grid grid-cols-6 items-center text-center">
             <button type="button" data-tab="home" class="nav-btn active flex flex-col items-center gap-0.5 py-1 text-slate-500">
@@ -533,6 +548,7 @@
         </form>
     </div>
 </div>
+
 <!-- מודל מלון -->
 <div id="hotel-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
     <div class="w-full max-w-[400px] max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-5 shadow-2xl space-y-4">
@@ -640,7 +656,17 @@
             </div>
             <div class="grid grid-cols-2 gap-2.5">
                 <div><label class="text-xs font-bold text-slate-700">משך משוער</label><input id="attr-duration" placeholder="למשל: שעתיים" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-                <div><label class="text-xs font-bold text-slate-700">אזור / בסיס לינה</label><input id="attr-area" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
+                <div>
+                    <label class="text-xs font-bold text-slate-700">אזור / בסיס לינה</label>
+                    <select id="attr-area" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                        <option value="">ללא אזור</option>
+                        <option value="קרקוב">קרקוב</option>
+                        <option value="זקופנה">זקופנה</option>
+                        <option value="פופרד">פופרד</option>
+                        <option value="דמנובה">דמנובה</option>
+                        <option value="__custom__">+ אזור חדש...</option>
+                    </select>
+                </div>
             </div>
             <div><label class="text-xs font-bold text-slate-700">כתובת / נ.צ</label><input id="attr-address" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
             <div class="grid grid-cols-2 gap-2.5">
@@ -732,6 +758,7 @@
 <script>
     const STATE_KEY = 'trip_planner_gh_state_v1';
     const GH_KEY = 'trip_planner_gh_config_v1';
+    const AREA_ORDER = ['קרקוב', 'זקופנה', 'פופרד', 'דמנובה'];
 
     const DEFAULT_STATE = {
         trip: { title: 'הטיול המשפחתי שלנו', startDate: '2027-08-10', days: 14 },
@@ -774,7 +801,42 @@
         }
     };
 
-    const normalizeItemName = (s) => String(s || '').trim().replace(/ {2,}/g, ' ');
+    const getAttractionArea = (a) => {
+        const direct = (a.area || '').trim();
+        if (direct) return direct;
+        const addr = (a.address || '').toLowerCase();
+        if (addr.includes('קרקוב') || addr.includes('krak')) return 'קרקוב';
+        if (addr.includes('זקופנ') || addr.includes('זאקופנ') || addr.includes('zakopane')) return 'זקופנה';
+        if (addr.includes('פופרד') || addr.includes('poprad')) return 'פופרד';
+        if (addr.includes('דמנוב') || addr.includes('demänov') || addr.includes('demanov')) return 'דמנובה';
+        return '';
+    };
+
+    const getAllAreas = () => {
+        const set = new Set(AREA_ORDER);
+        (state.attractions || []).forEach(a => {
+            const ar = getAttractionArea(a);
+            if (ar) set.add(ar);
+        });
+        return Array.from(set);
+    };
+
+    const syncAreaDropdowns = () => {
+        const areas = getAllAreas();
+        const filterEl = document.getElementById('attr-filter-area');
+        if (filterEl) {
+            const cur = filterEl.value;
+            filterEl.innerHTML = `<option value="">כל האזורים</option>` + areas.map(ar => `<option value="${ar}">${ar}</option>`).join('');
+            if (areas.includes(cur)) filterEl.value = cur;
+        }
+        const formEl = document.getElementById('attr-area');
+        if (formEl) {
+            const cur = formEl.value;
+            formEl.innerHTML = `<option value="">ללא אזור</option>` + areas.map(ar => `<option value="${ar}">${ar}</option>`).join('') + `<option value="__custom__">+ אזור חדש...</option>`;
+            if (areas.includes(cur) || cur === '') formEl.value = cur;
+        }
+    };
+
     const hasLocalData = () => (state.activities.length || state.attractions.length || state.flights.length || state.hotels.length || state.expenses.length || state.lists.packing.length || state.lists.shopping.length) > 0;
     const formatMoneyILS = (v) => '₪' + Math.round(v || 0).toLocaleString('he-IL');
     const toILS = (amount, currency) => {
@@ -825,7 +887,6 @@
         const total = (h || 0) * 60 + (m || 0) + mins;
         return `${String(Math.floor(total / 60) % 24).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
     };
-    const estimateTravelMinutes = () => null;
     const getDayActivities = (day) => (state.activities || []).filter(a => a.day === day).sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
 
     const setSyncStatus = (text, cls = 'bg-slate-200 text-slate-700') => {
@@ -966,12 +1027,8 @@
         const dayActs = getDayActivities(state.selectedDay);
         const dayCost = dayActs.reduce((s, a) => s + toILS(a.cost, a.currency), 0);
         let travelMins = 0;
-        dayActs.forEach((a, idx) => {
+        dayActs.forEach((a) => {
             if (a.travelTime) travelMins += parseMinutes(a.travelTime);
-            else if (idx > 0) {
-                const est = estimateTravelMinutes(dayActs[idx - 1].location, a.location);
-                if (est) travelMins += est;
-            }
         });
         document.getElementById('schedule-day-title').textContent = `יום ${state.selectedDay} לטיול`;
         document.getElementById('schedule-day-date').textContent = formatDateUniform(getDateForDay(state.selectedDay));
@@ -990,10 +1047,9 @@
             const prev = idx > 0 ? dayActs[idx - 1] : null;
             const prevEnd = prev ? calcEndTime(prev.startTime, prev.duration) : '';
             const overlap = prevEnd && a.startTime && a.startTime < prevEnd;
-            const autoTravel = prev ? estimateTravelMinutes(prev.location, a.location) : null;
             const routeUrl = (prev?.location && a.location) ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(prev.location)}&destination=${encodeURIComponent(a.location)}` : (a.location ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.location)}` : null);
             return `
-                ${(autoTravel || a.travelTime) ? `<div class="flex items-center justify-center gap-2 text-[11px] text-turquoise-darker font-bold"><span>🚗 נסיעה משוערת: ${a.travelTime || formatMinutesHe(autoTravel)}</span>${routeUrl ? `<a href="${routeUrl}" target="_blank" class="underline">מפה</a>` : ''}</div>` : ''}
+                ${a.travelTime ? `<div class="flex items-center justify-center gap-2 text-[11px] text-turquoise-darker font-bold"><span>🚗 נסיעה משוערת: ${a.travelTime}</span>${routeUrl ? `<a href="${routeUrl}" target="_blank" class="underline">מפה</a>` : ''}</div>` : ''}
                 <div class="dark-card p-3.5 space-y-2 ${overlap ? 'border-2 border-amber-400' : ''}">
                     <div class="flex items-start justify-between gap-2">
                         <div>
@@ -1016,21 +1072,53 @@
         }).join('');
     }
 
+    function renderAttractionCard(a) {
+        const displayArea = getAttractionArea(a);
+        const priceText = (a.price === null || a.price === undefined || a.price === '') ? 'לא ידוע' : (parseFloat(a.price) === 0 ? 'חינם' : `${a.price} ${a.currency || 'ILS'}`);
+        return `<div class="dark-card p-4 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+                <h3 class="text-sm font-extrabold text-slate-900">${a.title}</h3>
+                <div class="edit-only flex items-center gap-1 shrink-0">
+                    <button type="button" aria-label="ערוך" onclick="openEditAttraction('${a.id}')" class="p-1.5 rounded-lg bg-slate-100 text-slate-600"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                    <button type="button" aria-label="מחק" onclick="deleteAttraction('${a.id}')" class="p-1.5 rounded-lg bg-rose-50 text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+                ${a.type ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-turquoise-light text-turquoise-darker">${a.type}</span>` : ''}
+                ${displayArea ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">${displayArea}</span>` : ''}
+                ${a.status ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${a.status}</span>` : ''}
+                ${a.duration ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">משך: ${a.duration}</span>` : ''}
+            </div>
+            <div class="text-xs text-slate-600 space-y-1">
+                <div><strong>מחיר:</strong> ${priceText} ${a.ages ? `• <strong>גיל:</strong> ${a.ages}` : ''}</div>
+                ${a.hours ? `<div><strong>שעות:</strong> <span dir="ltr">${a.hours}</span></div>` : ''}
+                ${a.details ? `<div class="text-slate-500">${a.details}</div>` : ''}
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+                ${a.link ? `<a href="${a.link}" target="_blank" class="text-xs font-bold text-turquoise-deep underline">אתר / כרטיסים</a>` : '<span></span>'}
+                <button type="button" onclick="addAttractionToSchedule('${a.id}')" class="edit-only text-xs font-bold bg-turquoise-deep text-white px-3 py-1.5 rounded-xl min-h-[36px]">הוסף ללו״ז</button>
+            </div>
+        </div>`;
+    }
+
     function renderAttractions() {
+        syncAreaDropdowns();
         const q = (document.getElementById('attr-filter-search').value || '').trim().toLowerCase();
         const typeQ = (document.getElementById('attr-filter-type').value || '').trim();
         const ageQ = (document.getElementById('attr-filter-age').value || '').trim().toLowerCase();
         const hoursQ = (document.getElementById('attr-filter-hours').value || '').trim().toLowerCase();
         const statusQ = (document.getElementById('attr-filter-status').value || '').trim();
-        const areaQ = (document.getElementById('attr-filter-area').value || '').trim().toLowerCase();
+        const areaQ = (document.getElementById('attr-filter-area').value || '').trim();
         const maxPrice = parseFloat(document.getElementById('attr-filter-max-price').value);
+        const groupByArea = document.getElementById('attr-group-by-area')?.checked;
 
         const filtered = state.attractions.filter(a => {
-            const hay = `${a.title} ${a.address} ${a.details} ${a.hours} ${a.ages} ${a.type || ''} ${a.area || ''}`.toLowerCase();
+            const displayArea = getAttractionArea(a);
+            const hay = `${a.title} ${a.address} ${a.details} ${a.hours} ${a.ages} ${a.type || ''} ${displayArea}`.toLowerCase();
             if (q && !hay.includes(q)) return false;
             if (typeQ && (a.type || 'אחר') !== typeQ) return false;
             if (statusQ && (a.status || 'מתוכנן') !== statusQ) return false;
-            if (areaQ && !(a.area || '').toLowerCase().includes(areaQ)) return false;
+            if (areaQ && displayArea !== areaQ) return false;
             if (ageQ && !(a.ages || '').toLowerCase().includes(ageQ)) return false;
             if (hoursQ && !(a.hours || '').toLowerCase().includes(hoursQ)) return false;
             if (!isNaN(maxPrice)) {
@@ -1046,33 +1134,44 @@
             el.innerHTML = `<div class="dark-card p-5 text-center text-xs text-slate-500">לא נמצאו אטרקציות תואמות.</div>`;
             return;
         }
-        el.innerHTML = filtered.map(a => {
-            const priceText = (a.price === null || a.price === undefined || a.price === '') ? 'לא ידוע' : (parseFloat(a.price) === 0 ? 'חינם' : `${a.price} ${a.currency || 'ILS'}`);
-            return `<div class="dark-card p-4 space-y-2">
-                <div class="flex items-start justify-between gap-2">
-                    <h3 class="text-sm font-extrabold text-slate-900">${a.title}</h3>
-                    <div class="edit-only flex items-center gap-1 shrink-0">
-                        <button type="button" aria-label="ערוך" onclick="openEditAttraction('${a.id}')" class="p-1.5 rounded-lg bg-slate-100 text-slate-600"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                        <button type="button" aria-label="מחק" onclick="deleteAttraction('${a.id}')" class="p-1.5 rounded-lg bg-rose-50 text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                    </div>
+
+        if (!groupByArea) {
+            el.innerHTML = `<div class="attr-group-grid space-y-3 md:space-y-0">${filtered.map(renderAttractionCard).join('')}</div>`;
+            return;
+        }
+
+        const groups = {};
+        filtered.forEach(a => {
+            const ar = getAttractionArea(a) || 'ללא אזור';
+            if (!groups[ar]) groups[ar] = [];
+            groups[ar].push(a);
+        });
+
+        const sortedKeys = Object.keys(groups).sort((a, b) => {
+            const ia = AREA_ORDER.indexOf(a);
+            const ib = AREA_ORDER.indexOf(b);
+            if (ia !== -1 && ib !== -1) return ia - ib;
+            if (ia !== -1) return -1;
+            if (ib !== -1) return 1;
+            if (a === 'ללא אזור') return 1;
+            if (b === 'ללא אזור') return -1;
+            return a.localeCompare(b, 'he');
+        });
+
+        el.innerHTML = sortedKeys.map(ar => `
+            <div class="space-y-2.5">
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="text-sm font-extrabold text-turquoise-darker flex items-center gap-1.5">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        <span>${ar}</span>
+                    </h3>
+                    <span class="text-[11px] font-bold text-slate-500 bg-white/70 px-2 py-0.5 rounded-full border border-slate-200">${groups[ar].length}</span>
                 </div>
-                <div class="flex flex-wrap gap-1.5">
-                    ${a.type ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-turquoise-light text-turquoise-darker">${a.type}</span>` : ''}
-                    ${a.status ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${a.status}</span>` : ''}
-                    ${a.area ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${a.area}</span>` : ''}
-                    ${a.duration ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">משך: ${a.duration}</span>` : ''}
+                <div class="attr-group-grid space-y-3 md:space-y-0">
+                    ${groups[ar].map(renderAttractionCard).join('')}
                 </div>
-                <div class="text-xs text-slate-600 space-y-1">
-                    <div><strong>מחיר:</strong> ${priceText} ${a.ages ? `• <strong>גיל:</strong> ${a.ages}` : ''}</div>
-                    ${a.hours ? `<div><strong>שעות:</strong> <span dir="ltr">${a.hours}</span></div>` : ''}
-                    ${a.details ? `<div class="text-slate-500">${a.details}</div>` : ''}
-                </div>
-                <div class="flex items-center justify-between gap-2 pt-1">
-                    ${a.link ? `<a href="${a.link}" target="_blank" class="text-xs font-bold text-turquoise-deep underline">אתר / כרטיסים</a>` : '<span></span>'}
-                    <button type="button" onclick="addAttractionToSchedule('${a.id}')" class="edit-only text-xs font-bold bg-turquoise-deep text-white px-3 py-1.5 rounded-xl min-h-[36px]">הוסף ללו״ז</button>
-                </div>
-            </div>`;
-        }).join('');
+            </div>
+        `).join('');
     }
 
     function renderTravel() {
@@ -1256,6 +1355,7 @@
     };
     window.openEditAttraction = (id) => {
         const a = state.attractions.find(x => x.id === id); if (!a) return;
+        syncAreaDropdowns();
         document.getElementById('attr-id').value = a.id;
         document.getElementById('attr-title').value = a.title || '';
         document.getElementById('attr-type').value = a.type || 'טיול';
@@ -1266,7 +1366,7 @@
         document.getElementById('attr-price').value = (a.price !== null && a.price !== undefined) ? a.price : '';
         document.getElementById('attr-currency').value = a.currency || 'ILS';
         document.getElementById('attr-link').value = a.link || '';
-        document.getElementById('attr-area').value = a.area || '';
+        document.getElementById('attr-area').value = a.area || getAttractionArea(a) || '';
         document.getElementById('attr-status').value = a.status || 'מתוכנן';
         document.getElementById('attr-details').value = a.details || '';
         document.getElementById('attraction-modal-title').textContent = 'עריכת אטרקציה';
@@ -1341,6 +1441,18 @@
         saveState(); renderAll();
         showToast('המלון נמחק', () => { state.hotels = backup; saveState(); renderAll(); });
     };
+    window.openEditExpense = (id) => {
+        const e = state.expenses.find(x => x.id === id); if (!e) return;
+        document.getElementById('exp-id').value = e.id;
+        document.getElementById('exp-title').value = e.title || '';
+        document.getElementById('exp-amount').value = (e.amount !== null && e.amount !== undefined) ? e.amount : '';
+        document.getElementById('exp-currency').value = e.currency || 'ILS';
+        document.getElementById('exp-category').value = e.category || 'אחר';
+        document.getElementById('exp-status').value = e.status || 'שולם';
+        document.getElementById('exp-date').value = e.date || '';
+        document.getElementById('expense-modal-title').textContent = 'עריכת הוצאה';
+        showModal('expense-modal');
+    };
     window.addHotelToSchedule = (id) => {
         const h = state.hotels.find(x => x.id === id); if (!h) return;
         const startD = new Date(state.trip.startDate + 'T00:00:00');
@@ -1370,13 +1482,6 @@
         if (next === null || next === '') return;
         i.text = next;
         saveState(); renderLists();
-    };
-    window.editShopping = (id) => {
-        const i = state.lists.shopping.find(x => x.id == id); if (!i) return;
-        const next = window.prompt('עריכת שם פריט קניות:', i.text);
-        if (next === null) return;
-        const cleaned = normalizeItemName(next);
-        if (cleaned) { i.text = cleaned; saveState(); renderLists(); }
     };
     window.deleteExpense = (id) => {
         const item = state.expenses.find(x => x.id === id);
@@ -1420,6 +1525,22 @@
         };
         document.querySelectorAll('.nav-btn[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
         document.querySelectorAll('[data-jump-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.jumpTab)));
+
+        // אזור חדש בטופס האטרקציה
+        document.getElementById('attr-area').addEventListener('change', (e) => {
+            if (e.target.value === '__custom__') {
+                const name = window.prompt('שם האזור / בסיס הלינה החדש:');
+                const trimmed = (name || '').trim();
+                if (trimmed) {
+                    const opt = document.createElement('option');
+                    opt.value = trimmed; opt.textContent = trimmed;
+                    e.target.insertBefore(opt, e.target.lastElementChild);
+                    e.target.value = trimmed;
+                } else {
+                    e.target.value = '';
+                }
+            }
+        });
 
         // GitHub Settings
         document.getElementById('open-settings-btn').addEventListener('click', () => {
@@ -1511,11 +1632,18 @@
             state.trip.days = Math.max(1, parseInt(document.getElementById('trip-days-input').value, 10) || 1);
             saveState(); hideModal('edit-trip-modal'); renderAll();
         });
-        document.getElementById('open-add-attraction-btn').addEventListener('click', () => { document.getElementById('attraction-form').reset(); document.getElementById('attr-id').value = ''; document.getElementById('attraction-modal-title').textContent = 'אטרקציה חדשה'; showModal('attraction-modal'); });
+        document.getElementById('open-add-attraction-btn').addEventListener('click', () => {
+            syncAreaDropdowns();
+            document.getElementById('attraction-form').reset();
+            document.getElementById('attr-id').value = '';
+            document.getElementById('attraction-modal-title').textContent = 'אטרקציה חדשה';
+            showModal('attraction-modal');
+        });
         document.getElementById('attraction-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const id = document.getElementById('attr-id').value || ('attr_' + Date.now());
             const pv = document.getElementById('attr-price').value;
+            const areaVal = document.getElementById('attr-area').value;
             const obj = {
                 id, title: document.getElementById('attr-title').value.trim(),
                 type: document.getElementById('attr-type').value,
@@ -1526,12 +1654,12 @@
                 price: pv === '' ? null : parseFloat(pv),
                 currency: document.getElementById('attr-currency').value,
                 link: document.getElementById('attr-link').value.trim(),
-                area: document.getElementById('attr-area').value.trim(),
+                area: areaVal === '__custom__' ? '' : areaVal,
                 status: document.getElementById('attr-status').value,
                 details: document.getElementById('attr-details').value.trim()
             };
             const idx = state.attractions.findIndex(x => x.id === id);
-            if (idx >= 0) state.attractions[idx] = obj; else state.attractions.push(obj);
+            if (idx >= 0) state.attractions[idx] = { ...state.attractions[idx], ...obj }; else state.attractions.push(obj);
             saveState(); hideModal('attraction-modal'); renderAll();
         });
         document.getElementById('open-add-activity-btn').addEventListener('click', () => { populateDaySelect(); document.getElementById('activity-form').reset(); document.getElementById('act-id').value = ''; document.getElementById('act-day').value = state.selectedDay; document.getElementById('activity-modal-title').textContent = 'פעילות חדשה'; showModal('activity-modal'); });
@@ -1545,7 +1673,6 @@
             const duration = durMins ? formatMinutesHe(durMins) : '';
             const travelTime = trvMins ? formatMinutesHe(trvMins) : '';
 
-            // בדיקת חפיפת זמנים באותו יום
             const [sh, sm] = (startTime || '00:00').split(':').map(Number);
             const sMin = (sh || 0) * 60 + (sm || 0);
             const eMin = sMin + (durMins || 60);
@@ -1570,7 +1697,7 @@
                 notes: document.getElementById('act-notes').value.trim()
             };
             const idx = state.activities.findIndex(x => x.id === id);
-            if (idx >= 0) state.activities[idx] = obj; else state.activities.push(obj);
+            if (idx >= 0) state.activities[idx] = { ...state.activities[idx], ...obj }; else state.activities.push(obj);
             saveState(); hideModal('activity-modal'); renderAll();
         });
         document.getElementById('open-add-flight-btn').addEventListener('click', () => { document.getElementById('flight-form').reset(); document.getElementById('fl-id').value = ''; document.getElementById('flight-modal-title').textContent = 'הוספת טיסה'; showModal('flight-modal'); });
@@ -1585,7 +1712,7 @@
                 seats: document.getElementById('fl-seats').value.trim(), pnr: document.getElementById('fl-pnr').value.trim()
             };
             const idx = state.flights.findIndex(x => x.id === id);
-            if (idx >= 0) state.flights[idx] = obj; else state.flights.push(obj);
+            if (idx >= 0) state.flights[idx] = { ...state.flights[idx], ...obj }; else state.flights.push(obj);
             saveState(); hideModal('flight-modal'); renderAll();
         });
         document.getElementById('open-add-hotel-btn').addEventListener('click', () => { document.getElementById('hotel-form').reset(); document.getElementById('ht-id').value = ''; document.getElementById('hotel-modal-title').textContent = 'הוספת מלון'; showModal('hotel-modal'); });
@@ -1599,7 +1726,7 @@
                 cancelDate: document.getElementById('ht-cancel').value
             };
             const idx = state.hotels.findIndex(x => x.id === id);
-            if (idx >= 0) state.hotels[idx] = obj; else state.hotels.push(obj);
+            if (idx >= 0) state.hotels[idx] = { ...state.hotels[idx], ...obj }; else state.hotels.push(obj);
             saveState(); hideModal('hotel-modal'); renderAll();
         });
         document.getElementById('open-add-expense-btn').addEventListener('click', () => { document.getElementById('expense-form').reset(); document.getElementById('exp-id').value = ''; document.getElementById('expense-modal-title').textContent = 'הוצאה חדשה'; showModal('expense-modal'); });
@@ -1612,7 +1739,7 @@
                 status: document.getElementById('exp-status').value, date: document.getElementById('exp-date').value
             };
             const idx = state.expenses.findIndex(x => x.id === id);
-            if (idx >= 0) state.expenses[idx] = obj; else state.expenses.push(obj);
+            if (idx >= 0) state.expenses[idx] = { ...state.expenses[idx], ...obj }; else state.expenses.push(obj);
             saveState(); hideModal('expense-modal'); renderAll();
         });
         document.getElementById('open-budget-settings-btn').addEventListener('click', () => {
@@ -1673,16 +1800,6 @@
             document.getElementById('shopping-qty-input').value = '';
             saveState(); renderLists();
         });
-        document.getElementById('clear-checked-packing-btn').addEventListener('click', () => { state.lists.packing = state.lists.packing.filter(i => !i.checked); saveState(); renderLists(); showToast('הפריטים שנארזו נוקו'); });
-        document.getElementById('shopping-add-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const cleaned = normalizeItemName(document.getElementById('shopping-item-input').value);
-            const qty = document.getElementById('shopping-qty-input').value;
-            if (!cleaned) return;
-            state.lists.shopping.push({ id: Date.now() + Math.random(), qty: qty ? parseInt(qty, 10) : null, text: qty ? `${qty} ${cleaned}` : cleaned, checked: false });
-            document.getElementById('shopping-item-input').value = ''; document.getElementById('shopping-qty-input').value = '';
-            saveState(); renderLists();
-        });
         document.getElementById('clear-checked-shopping-btn').addEventListener('click', () => { state.lists.shopping = state.lists.shopping.filter(i => !i.checked); saveState(); renderLists(); showToast('הפריטים שנקנו נוקו'); });
         document.getElementById('copy-shopping-btn').addEventListener('click', () => {
             const text = (state.lists.shopping || []).map(i => i.text).join('\n');
@@ -1691,11 +1808,11 @@
         });
 
         // Attraction Filters
-        ['attr-filter-search', 'attr-filter-type', 'attr-filter-status', 'attr-filter-area', 'attr-filter-age', 'attr-filter-max-price', 'attr-filter-hours'].forEach(id => {
+        ['attr-filter-search', 'attr-filter-type', 'attr-filter-status', 'attr-filter-area', 'attr-filter-age', 'attr-filter-max-price', 'attr-filter-hours', 'attr-group-by-area'].forEach(id => {
             const el = document.getElementById(id);
             if (!el) return;
             el.addEventListener('input', () => { renderAttractions(); if (window.lucide) lucide.createIcons(); });
-            if (el.tagName === 'SELECT') el.addEventListener('change', () => { renderAttractions(); if (window.lucide) lucide.createIcons(); });
+            if (el.tagName === 'SELECT' || el.type === 'checkbox') el.addEventListener('change', () => { renderAttractions(); if (window.lucide) lucide.createIcons(); });
         });
         document.getElementById('clear-attr-filters-btn').addEventListener('click', () => {
             ['attr-filter-search', 'attr-filter-type', 'attr-filter-status', 'attr-filter-area', 'attr-filter-age', 'attr-filter-max-price', 'attr-filter-hours'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
